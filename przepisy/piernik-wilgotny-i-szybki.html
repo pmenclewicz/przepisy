@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piernik wilgotny i szybki</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      padding-top: 64px;
+      background-color: #faf6f0;
+      color: #2c241e;
+      font-family: "Georgia", "Garamond", "Times New Roman", serif;
+      line-height: 1.45;
+      font-size: 13.5px;
+    }
+    .no-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-wrap: nowrap;
+    }
+    @media print {
+      body {
+        padding-top: 0 !important;
+        background-color: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+
+    .page-container {
+      max-width: 210mm;
+      margin: 0 auto 20px auto;
+      background: #ffffff;
+      padding: 24px 30px;
+      border: 1px solid #dcd1c4;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .header-section {
+      text-align: center;
+      border-bottom: 2px solid #8b5e3c;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .tagline {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8b5e3c;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 25px;
+      font-weight: normal;
+      color: #3b2212;
+      letter-spacing: 0.5px;
+    }
+    .meta-bar {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 12px;
+      color: #6a5747;
+      font-style: italic;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: 38% 59%;
+      gap: 3%;
+      align-items: start;
+    }
+
+    .column-title {
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #5c3a21;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #c9b4a1;
+      padding-bottom: 4px;
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+
+    .ingredients-subgroup {
+      margin-bottom: 10px;
+    }
+    .ingredients-subgroup-title {
+      font-size: 12.5px;
+      font-weight: bold;
+      color: #7d4d29;
+      margin: 6px 0 2px 0;
+    }
+
+    ul.ingredients-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 13px;
+    }
+    ul.ingredients-list li {
+      padding: 2.5px 0;
+      border-bottom: 1px dotted #e8decb;
+      display: flex;
+      justify-content: space-between;
+    }
+    ul.ingredients-list li span.qty {
+      font-weight: bold;
+      color: #4a3424;
+      text-align: right;
+      padding-left: 8px;
+      white-space: nowrap;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+    .steps-list li {
+      margin-bottom: 7px;
+      text-align: justify;
+      padding-left: 4px;
+    }
+    .steps-list li strong {
+      color: #5c3a21;
+    }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background-color: #fbf7f0;
+      border-left: 3px solid #8b5e3c;
+      font-size: 12px;
+      color: #5a4b3f;
+      font-style: italic;
+    }
+
+    @media (max-width: 680px) {
+      .recipe-grid {
+        grid-template-columns: 100%;
+        gap: 16px;
+      }
+      .page-container {
+        padding: 16px;
+        margin: 0 8px 20px 8px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print" style="position: fixed; top: 8px; right: 8px; max-width: calc(100vw - 16px); background: #fff; padding: 7.2px 9.6px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 9999; font-size: 14.4px;">
+    <button onclick="window.print()" style="background: #8b5e3c; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">🖨️ Drukuj / PDF</button>
+    <button id="sharePdfBtn" onclick="shareRecipePdf()" style="background: #5c3a21; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">📤 Udostępnij</button>
+    <a href="../index.html" style="background: #f4ede4; color: #8b5e3c; text-decoration: none; padding: 6px 9.6px; border-radius: 4px; font-weight: bold; font-size: 13.2px; white-space: nowrap; display: inline-block;">← Powrót</a>
+  </div>
+
+  <div class="page-container">
+    <header class="header-section">
+      <div class="tagline">Zeszyt kulinarny — Wypieki świąteczne</div>
+      <h1>Piernik wilgotny i szybki</h1>
+      <div class="meta-bar">
+        <span>⏱ Czas: ok. 60 min</span>
+        <span>🍰 Forma: keksówka ok. 11 × 25–30 cm</span>
+        <span>✨ Miękki od razu po upieczeniu</span>
+      </div>
+    </header>
+
+    <div class="recipe-grid">
+      <aside class="ingredients-column">
+        <h2 class="column-title">Składniki</h2>
+        
+        <div class="ingredients-subgroup">
+          <div class="ingredients-subgroup-title">Masa korzenna i płyny:</div>
+          <ul class="ingredients-list">
+            <li><span>Masło</span><span class="qty">125 g</span></li>
+            <li><span>Miód pszczeli</span><span class="qty">½ szklanki (170 g)</span></li>
+            <li><span>Cukier</span><span class="qty">½ szklanki (100 g)</span></li>
+            <li><span>Przyprawa do piernika</span><span class="qty">1 opak. (ok. 20 g)</span></li>
+            <li><span>Kakao ciemne</span><span class="qty">2 czubate łyżki</span></li>
+            <li><span>Mleko</span><span class="qty">1 szklanka (250 ml)</span></li>
+            <li><span>Jajka (roztrzepane)</span><span class="qty">2 sztuki</span></li>
+          </ul>
+        </div>
+
+        <div class="ingredients-subgroup">
+          <div class="ingredients-subgroup-title">Suche składniki:</div>
+          <ul class="ingredients-list">
+            <li><span>Mąka pszenna</span><span class="qty">250 g (ok. 1,5 szklanki)</span></li>
+            <li><span>Soda oczyszczona</span><span class="qty">1 łyżeczka</span></li>
+            <li><span>Proszek do pieczenia</span><span class="qty">1 łyżeczka</span></li>
+          </ul>
+        </div>
+
+        <div class="ingredients-subgroup">
+          <div class="ingredients-subgroup-title">Przełożenie i polewa:</div>
+          <ul class="ingredients-list">
+            <li><span>Powidła śliwkowe</span><span class="qty">ok. 200–250 g</span></li>
+            <li><span>Czekolada deserowa/gorzka</span><span class="qty">100 g</span></li>
+            <li><span>Masło (do polewy)</span><span class="qty">50 g</span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="instructions-column">
+        <h2 class="column-title">Sposób przygotowania</h2>
+        <ol class="steps-list">
+          <li>
+            <strong>Rozpuszczenie bazy korzennej:</strong> W garnku umieść masło, miód, cukier, przyprawę korzenną oraz kakao. Podgrzewaj na małym ogniu, stale mieszając, dopóki składniki nie połączą się w jednolitą, gładką masę. Zdejmij garnek z ognia i pozostaw do lekkiego przestudzenia.
+          </li>
+          <li>
+            <strong>Połączenie z płynami:</strong> Do lekko ostudzonej mieszanki wlej mleko oraz dodaj rozkłócone jajka. Wymieszaj całość rózgą kuchenną na jednolity płyn.
+          </li>
+          <li>
+            <strong>Dodanie mąki:</strong> Do miski przesiej mąkę razem z sodą oczyszczoną i proszkiem do pieczenia. Wlej przygotowane płynne składniki i krótko wymieszaj łyżką lub trzepaczką – wyłącznie do momentu zniknięcia suchych grudek mąki.
+          </li>
+          <li>
+            <strong>Pieczenie:</strong> Podłużną formę keksową wyściel papierem do pieczenia. Wylej przygotowane ciasto. Wstaw do piekarnika rozgrzanego do 175–180°C (grzanie góra-dół) i piecz przez około 45–50 minut (do tzw. suchego patyczka).
+          </li>
+          <li>
+            <strong>Przełożenie:</strong> Upieczone ciasto wyjmij i całkowicie ostudź. Przekrój wzdłuż na dwa równe blaty, spód posmaruj równomiernie powidłami śliwkowymi i nakryj górną częścią ciasta.
+          </li>
+          <li>
+            <strong>Polewa czekoladowa:</strong> Czekoladę połam na kostki i rozpuść razem z masłem w kąpieli wodnej (lub na minimalnym ogniu). Gotową, lśniącą polewą oblej wierzch piernika i odstaw do zastygnięcia.
+          </li>
+        </ol>
+
+        <div class="note-box">
+          <strong>Własna wskazówka:</strong> Piernik jest pyszny i wilgotny od razu po upieczeniu, nie musi leżakować. Szczelnie owinięty zachowuje świeżość i miękkość przez wiele dni.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    async function shareRecipePdf() {
+        const btn = document.getElementById('sharePdfBtn');
+        const panels = document.querySelectorAll('.no-print');
+        const targetEl = document.querySelector('.page-container') || document.body;
+        const prevPaddingTop = document.body.style.paddingTop;
+        const prevMarginBottom = targetEl.style.marginBottom;
+        const titleText = (document.querySelector('h1')?.innerText || 'przepis').trim();
+        const safeName = titleText.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-').replace(/^-+|-+$/g, '') || 'przepis';
+
+        if (typeof html2pdf === 'undefined') {
+            alert('Nie udało się załadować generatora PDF.');
+            return;
+        }
+
+        const prevLabel = btn ? btn.innerText : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = '⏳ PDF...';
+        }
+        panels.forEach(el => el.style.display = 'none');
+        document.body.style.paddingTop = '0px';
+        targetEl.style.marginBottom = '0px';
+
+        try {
+            const pdfBlob = await html2pdf().set({
+                margin: [8, 8, 8, 8],
+                filename: `${safeName}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 1.5, useCORS: true },
+                pagebreak: { mode: ['avoid-all'] },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(targetEl).outputPdf('blob');
+
+            const pdfFile = new File([pdfBlob], `${safeName}.pdf`, { type: 'application/pdf' });
+
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                await navigator.share({
+                    title: titleText,
+                    files: [pdfFile]
+                });
+            } else {
+                const url = URL.createObjectURL(pdfBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+        } catch (err) {
+            if (err && err.name !== 'AbortError') {
+                console.error('Błąd udostępniania PDF:', err);
+                alert('Błąd PDF: ' + (err && err.message ? err.message : err));
+            }
+        } finally {
+            targetEl.style.marginBottom = prevMarginBottom;
+            document.body.style.paddingTop = prevPaddingTop;
+            panels.forEach(el => el.style.display = '');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = prevLabel || '📤 Udostępnij';
+            }
+        }
+    }
+
+    async function preventScreenSleep() {
+        if ('wakeLock' in navigator) {
+            try {
+                let wakeLock = await navigator.wakeLock.request('screen');
+                document.addEventListener('visibilitychange', async () => {
+                    if (wakeLock !== null && document.visibilityState === 'visible') {
+                        wakeLock = await navigator.wakeLock.request('screen');
+                    }
+                });
+            } catch (err) {
+                console.log(`Błąd Wake Lock: ${err.name}, ${err.message}`);
+            }
+        }
+    }
+    preventScreenSleep();
+  </script>
+</body>
+</html>
