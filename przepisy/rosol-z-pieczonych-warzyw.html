@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rosół z pieczonych warzyw</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      padding-top: 64px;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #2b2520;
+      background-color: #fcfbf9;
+      line-height: 1.45;
+      font-size: 13.5px;
+    }
+
+    .no-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-wrap: nowrap;
+    }
+
+    @media print {
+      body {
+        padding-top: 0;
+        background-color: #ffffff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-container {
+        border: 1px solid #c8baa8 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 18px 24px !important;
+      }
+    }
+
+    .page-container {
+      max-width: 820px;
+      margin: 0 auto 30px auto;
+      background: #ffffff;
+      border: 1.5px solid #d9ccbe;
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      padding: 24px 30px;
+    }
+
+    .recipe-header {
+      text-align: center;
+      border-bottom: 2px solid #8b5e3c;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .note-tag {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      letter-spacing: 1.5px;
+      color: #8b5e3c;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 25px;
+      font-weight: normal;
+      color: #3b281a;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .recipe-meta {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 12px;
+      color: #6b5c50;
+      font-style: italic;
+      flex-wrap: wrap;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 680px) {
+      .recipe-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .page-container {
+        padding: 16px;
+        margin: 0 8px 20px 8px;
+      }
+    }
+
+    .section-title {
+      font-size: 14.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #6e4627;
+      border-bottom: 1px dashed #c4b5a5;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    ul.ingredients-list {
+      list-style-type: none;
+    }
+
+    ul.ingredients-list li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 5px;
+      font-size: 13px;
+      color: #332d29;
+      word-break: break-word;
+    }
+
+    ul.ingredients-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #8b5e3c;
+      font-size: 15px;
+      line-height: 1;
+      top: 1px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .step-number {
+      background: #8b5e3c;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: bold;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-text {
+      flex: 1;
+      font-size: 13px;
+      color: #302b26;
+    }
+
+    .cook-notes {
+      margin-top: 14px;
+      padding: 9px 12px;
+      background: #fcf9f5;
+      border-left: 3px solid #8b5e3c;
+      font-size: 12px;
+      color: #55483e;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .cook-notes strong {
+      color: #3c2a1c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print" style="position: fixed; top: 8px; right: 8px; max-width: calc(100vw - 16px); background: #fff; padding: 7.2px 9.6px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 9999; font-size: 14.4px;">
+    <button onclick="window.print()" style="background: #8b5e3c; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">🖨️ Drukuj / PDF</button>
+    <button id="sharePdfBtn" onclick="shareRecipePdf()" style="background: #5c3a21; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">📤 Udostępnij</button>
+    <a href="../index.html" style="background: #f4ede4; color: #8b5e3c; text-decoration: none; padding: 6px 9.6px; border-radius: 4px; font-weight: bold; font-size: 13.2px; white-space: nowrap; display: inline-block;">← Powrót</a>
+  </div>
+
+  <div class="page-container">
+    <header class="recipe-header">
+      <span class="note-tag">Prywatny zeszyt kulinarny</span>
+      <h1>Rosół z pieczonych warzyw</h1>
+      <div class="recipe-meta">
+        <span>⏱ Czas pieczenia: ~40 min</span>
+        <span>⏱ Gotowanie: 1,5–2 h</span>
+        <span>🍲 Porcje: ok. 2,5 litra wywaru</span>
+      </div>
+    </header>
+
+    <div class="recipe-grid">
+      <aside class="recipe-column">
+        <h2 class="section-title">Składniki</h2>
+        <ul class="ingredients-list">
+          <li>4–5 dorodnych marchewek</li>
+          <li>2 korzenie pietruszki</li>
+          <li>1/2 korzenia selera</li>
+          <li>1 por (jasna i zielona część)</li>
+          <li>2 średnie cebule (ze skórką)</li>
+          <li>4–5 ząbków czosnku (lub 1 mała główka)</li>
+          <li>4–5 pieczarek (najlepiej brunatnych)</li>
+          <li>1 jabłko (np. szara reneta)</li>
+          <li>2–3 łyżki oleju lub oliwy</li>
+          <li>2,5–3 litry zimnej wody</li>
+          <li>3–4 liście laurowe</li>
+          <li>5–6 ziaren ziela angielskiego</li>
+          <li>10 ziaren czarnego pieprzu</li>
+          <li>1–2 goździki</li>
+          <li>2–3 łyżki sosu sojowego</li>
+          <li>Sól i świeżo mielony pieprz</li>
+          <li>Do podania: makaron i posiekana natka pietruszki</li>
+        </ul>
+      </aside>
+
+      <section class="recipe-column">
+        <h2 class="section-title">Sposób przygotowania</h2>
+        <div class="steps-list">
+          <div class="step-item">
+            <span class="step-number">1</span>
+            <p class="step-text">Piekarnik rozgrzewam do 200°C z grzaniem góra-dół (z termoobiegiem około 190°C). Dużą blachę wykładam papierem do pieczenia.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">2</span>
+            <p class="step-text">Warzywa starannie myję szczoteczką. Marchew, pietruszkę oraz seler kroję w grube plastry lub słupki (nie obieram ich, by zachować pełnię aromatu). Cebulę przekrawam ze skórką w poprzek, por na mniejsze odcinki, a pieczarki na połówki. Czosnek przekrawam poziomo na pół.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">3</span>
+            <p class="step-text">Wszystkie przygotowane warzywa rozkładam na blasze, kropię równomiernie olejem i lekko solę. Piekę przez ok. 35–45 minut, aż mocno się zrumienią, a na brzegach wyraźnie skarmelizują i lekko przypieką.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">4</span>
+            <p class="step-text">Upieczone jarzyny przekładam do obszernego garnka. Wrzucam przekrojone na pół jabłko, liście laurowe, ziele angielskie, ziarna pieprzu oraz goździki.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">5</span>
+            <p class="step-text">Całość zalewam zimną wodą (ok. 2,5 do 3 litrów) i powoli doprowadzam do wrzenia. Po zagotowaniu zmniejszam ogień do minimum.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">6</span>
+            <p class="step-text">Rosół gotuję pod uchyloną pokrywką na bardzo małym płomieniu przez 1,5 do 2 godzin – wywar powinien zaledwie delikatnie mrugać („pyrkać”).</p>
+          </div>
+          <div class="step-item">
+            <span class="step-number">7</span>
+            <p class="step-text">Na 15 minut przed końcem wlewam sos sojowy i ostatecznie doprawiam solą oraz świeżym pieprzem. Gotowy bulion cedzę przez gęste sitko. Podaję gorący z ulubionym makaronem i posiekaną natką pietruszki.</p>
+          </div>
+        </div>
+
+        <div class="cook-notes">
+          <strong>Wskazówka:</strong> Mocne przypieczenie cebuli i marchwi to klucz do pięknego, bursztynowego koloru oraz głębokiego, wytrawnego smaku wywaru.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    async function shareRecipePdf() {
+        const btn = document.getElementById('sharePdfBtn');
+        const panels = document.querySelectorAll('.no-print');
+        const targetEl = document.querySelector('.page-container') || document.body;
+        const prevPaddingTop = document.body.style.paddingTop;
+        const prevMarginBottom = targetEl.style.marginBottom;
+        const titleText = (document.querySelector('h1')?.innerText || 'przepis').trim();
+        const safeName = titleText.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-').replace(/^-+|-+$/g, '') || 'przepis';
+
+        if (typeof html2pdf === 'undefined') {
+            alert('Nie udało się załadować generatora PDF.');
+            return;
+        }
+
+        const prevLabel = btn ? btn.innerText : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = '⏳ PDF...';
+        }
+        panels.forEach(el => el.style.display = 'none');
+        document.body.style.paddingTop = '0px';
+        targetEl.style.marginBottom = '0px';
+
+        try {
+            const pdfBlob = await html2pdf().set({
+                margin: [8, 8, 8, 8],
+                filename: `${safeName}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 1.5, useCORS: true },
+                pagebreak: { mode: ['avoid-all'] },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(targetEl).outputPdf('blob');
+
+            const pdfFile = new File([pdfBlob], `${safeName}.pdf`, { type: 'application/pdf' });
+
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                await navigator.share({
+                    title: titleText,
+                    files: [pdfFile]
+                });
+            } else {
+                const url = URL.createObjectURL(pdfBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+        } catch (err) {
+            if (err && err.name !== 'AbortError') {
+                console.error('Błąd udostępniania PDF:', err);
+                alert('Błąd PDF: ' + (err && err.message ? err.message : err));
+            }
+        } finally {
+            targetEl.style.marginBottom = prevMarginBottom;
+            document.body.style.paddingTop = prevPaddingTop;
+            panels.forEach(el => el.style.display = '');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = prevLabel || '📤 Udostępnij';
+            }
+        }
+    }
+
+    async function preventScreenSleep() {
+        if ('wakeLock' in navigator) {
+            try {
+                let wakeLock = await navigator.wakeLock.request('screen');
+                document.addEventListener('visibilitychange', async () => {
+                    if (wakeLock !== null && document.visibilityState === 'visible') {
+                        wakeLock = await navigator.wakeLock.request('screen');
+                    }
+                });
+            } catch (err) {
+                console.log(`Błąd Wake Lock: ${err.name}, ${err.message}`);
+            }
+        }
+    }
+    preventScreenSleep();
+  </script>
+</body>
+</html>
