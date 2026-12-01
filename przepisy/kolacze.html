@@ -13,18 +13,18 @@
 
     * {
       box-sizing: border-box;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
       margin: 0;
-      padding: 0;
-      padding-top: 64px;
-      background-color: #fcfbf9;
-      color: #2c2523;
-      font-family: "Georgia", "Garamond", "Times New Roman", serif;
-      line-height: 1.42;
+      padding: 64px 12px 24px;
+      background-color: #f7f3ee;
+      font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+      color: #2c241e;
+      line-height: 1.38;
+      display: flex;
+      justify-content: center;
     }
 
     .no-print {
@@ -35,187 +35,176 @@
       flex-wrap: nowrap;
     }
 
-    @media print {
-      body {
-        padding-top: 0;
-        background: #fff;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .page-container {
-        border: none !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-        max-width: 100% !important;
-      }
-    }
-
     .page-container {
+      width: 100%;
       max-width: 820px;
-      margin: 0 auto 20px auto;
       background: #ffffff;
+      border: 1px solid #d8cfc4;
+      border-radius: 4px;
       padding: 24px 28px;
-      border: 1px solid #dcd3c9;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      position: relative;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
     }
 
-    .frame-border {
-      border: 2px solid #8b5e3c;
-      padding: 16px 20px;
-      position: relative;
-    }
-
-    .frame-border::before {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      right: 3px;
-      bottom: 3px;
-      border: 1px dashed #d5bba2;
-      pointer-events: none;
-    }
-
-    header {
+    .recipe-header {
       text-align: center;
-      margin-bottom: 14px;
-      border-bottom: 1px solid #dcd3c9;
+      border-bottom: 2px solid #8b5e3c;
       padding-bottom: 10px;
-    }
-
-    .recipe-meta-top {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #8b5e3c;
-      margin-bottom: 4px;
-      font-weight: bold;
+      margin-bottom: 16px;
     }
 
     h1 {
       margin: 0 0 6px 0;
       font-size: 26px;
       letter-spacing: 0.5px;
-      color: #3e2719;
+      color: #4a2e1b;
       font-weight: normal;
       text-transform: uppercase;
     }
 
-    .note-subtitle {
-      font-style: italic;
+    .recipe-meta {
       font-size: 13px;
-      color: #63544d;
+      color: #7d6c5f;
+      font-style: italic;
       margin: 0;
     }
 
-    .info-bar {
-      display: flex;
-      justify-content: space-around;
-      margin: 10px 0;
-      padding: 6px 0;
-      background: #fbf7f2;
-      border-top: 1px solid #eee4db;
-      border-bottom: 1px solid #eee4db;
-      font-size: 12px;
-      color: #55443c;
-    }
-
-    .info-bar span {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .info-bar strong {
-      color: #2c2523;
-    }
-
-    .content-grid {
+    .recipe-grid {
       display: grid;
-      grid-template-columns: 38% 59%;
-      gap: 3%;
-      margin-top: 12px;
+      grid-template-columns: 250px 1fr;
+      gap: 22px;
+      align-items: start;
     }
 
-    @media (max-width: 680px) {
-      .content-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
+    .ingredients-box {
+      background: #faf6f0;
+      border: 1px solid #e5dcce;
+      border-radius: 4px;
+      padding: 14px;
     }
 
-    .section-title {
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #8b5e3c;
-      border-bottom: 1px solid #d5bba2;
-      padding-bottom: 3px;
+    h2 {
       margin: 0 0 8px 0;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #633b1e;
+      border-bottom: 1px solid #d4c4b2;
+      padding-bottom: 4px;
+    }
+
+    .sub-title {
       font-weight: bold;
+      font-size: 12.5px;
+      color: #4a2e1b;
+      margin: 8px 0 3px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
 
-    .ingredients-group {
-      margin-bottom: 10px;
-    }
-
-    .ingredients-group h3 {
-      font-size: 12px;
-      margin: 0 0 4px 0;
-      color: #4a382e;
-      font-weight: bold;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    ul.ingredients-list {
+    .ingredients-list {
       list-style-type: none;
-      padding: 0;
-      margin: 0;
-      font-size: 12px;
+      padding-left: 0;
+      margin: 0 0 6px 0;
+      font-size: 13px;
     }
 
-    ul.ingredients-list li {
-      padding: 2.5px 0;
-      border-bottom: 1px dotted #f0e6dc;
+    .ingredients-list li {
+      padding: 2px 0;
+      border-bottom: 1px dotted #e2d7c9;
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
-    ul.ingredients-list li span.qty {
-      font-weight: bold;
-      color: #533622;
-      white-space: nowrap;
+    .ingredients-list li:last-child {
+      border-bottom: none;
+    }
+
+    .instructions-box {
+      font-size: 13px;
     }
 
     .steps-list {
-      margin: 0;
       padding-left: 18px;
-      font-size: 12.5px;
+      margin: 0;
     }
 
     .steps-list li {
-      margin-bottom: 7px;
+      margin-bottom: 9px;
       text-align: justify;
-      padding-left: 2px;
     }
 
-    .steps-list li::marker {
-      font-weight: bold;
-      color: #8b5e3c;
+    .steps-list li:last-child {
+      margin-bottom: 0;
     }
 
-    .cook-note {
-      margin-top: 10px;
-      padding: 8px 10px;
-      background-color: #faf5ee;
-      border-left: 3px solid #8b5e3c;
+    .recipe-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px dashed #d8cfc4;
       font-size: 11.5px;
+      color: #7b6f65;
+      text-align: center;
       font-style: italic;
-      color: #4f423b;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 60px 8px 16px;
+      }
+
+      .page-container {
+        padding: 16px 14px;
+      }
+
+      .recipe-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .page-container {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      h1 {
+        font-size: 21pt;
+      }
+
+      h2 {
+        font-size: 11pt;
+      }
+
+      .recipe-grid {
+        grid-template-columns: 240px 1fr;
+        gap: 16px;
+      }
+
+      .ingredients-list, .instructions-box, .steps-list li {
+        font-size: 9.8pt;
+        line-height: 1.32;
+      }
+
+      .steps-list li {
+        margin-bottom: 6px;
+      }
     }
   </style>
 </head>
@@ -227,80 +216,63 @@
     <a href="../index.html" style="background: #f4ede4; color: #8b5e3c; text-decoration: none; padding: 6px 9.6px; border-radius: 4px; font-weight: bold; font-size: 13.2px; white-space: nowrap; display: inline-block;">← Powrót</a>
   </div>
 
-  <main class="page-container">
-    <div class="frame-border">
-      <header>
-        <div class="recipe-meta-top">Prywatny zeszyt kulinarny • Wypieki drożdżowe</div>
-        <h1>Kołacze</h1>
-        <p class="note-subtitle">Staropolskie, pulchne bułeczki drożdżowe z kremowym twarogiem i chrupiącą maślaną kruszonką</p>
-      </header>
+  <div class="page-container">
+    <header class="recipe-header">
+      <h1>Kołacze</h1>
+      <p class="recipe-meta">Tradycyjne drożdżowe bułeczki z kremowym serem i chrupiącą kruszonką</p>
+    </header>
 
-      <div class="info-bar">
-        <span>⏱️ Przygotowanie: <strong>ok. 45 min</strong></span>
-        <span>⏳ Wyrastanie: <strong>ok. 60 min</strong></span>
-        <span>🔥 Pieczenie: <strong>180°C (18–22 min)</strong></span>
-        <span>🍽️ Ilość: <strong>ok. 12–15 sztuk</strong></span>
-      </div>
+    <div class="recipe-grid">
+      <aside class="ingredients-box">
+        <h2>Składniki</h2>
 
-      <div class="content-grid">
-        <aside class="ingredients-column">
-          <h2 class="section-title">Składniki</h2>
+        <div class="sub-title">Ciasto drożdżowe</div>
+        <ul class="ingredients-list">
+          <li><span>Mąka pszenna</span><span>500 g</span></li>
+          <li><span>Drożdże świeże</span><span>35 g</span></li>
+          <li><span>Mleko ciepłe</span><span>250 ml</span></li>
+          <li><span>Cukier</span><span>80 g</span></li>
+          <li><span>Masło (stopione)</span><span>80 g</span></li>
+          <li><span>Żółtka jaj</span><span>2 szt.</span></li>
+          <li><span>Jajko całe</span><span>1 szt.</span></li>
+          <li><span>Cukier wanilinowy</span><span>1 op.</span></li>
+          <li><span>Sól</span><span>szczypta</span></li>
+        </ul>
 
-          <div class="ingredients-group">
-            <h3>Ciasto drożdżowe</h3>
-            <ul class="ingredients-list">
-              <li><span>Mąka pszenna (typ 500)</span> <span class="qty">500 g</span></li>
-              <li><span>Drożdże świeże</span> <span class="qty">35 g</span></li>
-              <li><span>Mleko lekko ciepłe</span> <span class="qty">220 ml</span></li>
-              <li><span>Cukier kryształ</span> <span class="qty">90 g</span></li>
-              <li><span>Masło (rozpuszczone)</span> <span class="qty">90 g</span></li>
-              <li><span>Żółtka jaj</span> <span class="qty">3 szt.</span></li>
-              <li><span>Cukier wanilinowy</span> <span class="qty">1 opak.</span></li>
-              <li><span>Sól</span> <span class="qty">szczypta</span></li>
-            </ul>
-          </div>
+        <div class="sub-title">Masa twarogowa</div>
+        <ul class="ingredients-list">
+          <li><span>Twaróg półtłusty</span><span>400 g</span></li>
+          <li><span>Żółtko jajka</span><span>1 szt.</span></li>
+          <li><span>Cukier puder</span><span>3–4 łyżki</span></li>
+          <li><span>Budyń waniliowy</span><span>1 łyżka</span></li>
+          <li><span>Aromat waniliowy</span><span>parę kropel</span></li>
+        </ul>
 
-          <div class="ingredients-group">
-            <h3>Nadzienie serowe</h3>
-            <ul class="ingredients-list">
-              <li><span>Twaróg półtłusty (zmielony)</span> <span class="qty">450 g</span></li>
-              <li><span>Cukier</span> <span class="qty">70 g</span></li>
-              <li><span>Żółtko jajka</span> <span class="qty">1 szt.</span></li>
-              <li><span>Budyń śmietankowy / skrobia</span> <span class="qty">1 płaska łyżka</span></li>
-              <li><span>Ekstrakt z wanilii / cytryna</span> <span class="qty">do smaku</span></li>
-            </ul>
-          </div>
+        <div class="sub-title">Kruszonka i wierzch</div>
+        <ul class="ingredients-list">
+          <li><span>Mąka pszenna</span><span>60 g</span></li>
+          <li><span>Masło zimne</span><span>40 g</span></li>
+          <li><span>Cukier</span><span>40 g</span></li>
+          <li><span>Jajko do posmarowania</span><span>1 szt.</span></li>
+        </ul>
+      </aside>
 
-          <div class="ingredients-group">
-            <h3>Kruszonka i wykończenie</h3>
-            <ul class="ingredients-list">
-              <li><span>Mąka pszenna</span> <span class="qty">60 g</span></li>
-              <li><span>Masło zimne</span> <span class="qty">40 g</span></li>
-              <li><span>Cukier</span> <span class="qty">40 g</span></li>
-              <li><span>Jajko roztrzepane (do glazurowania)</span> <span class="qty">1 szt.</span></li>
-            </ul>
-          </div>
-        </aside>
-
-        <section class="instructions-column">
-          <h2 class="section-title">Sposób przygotowania</h2>
-          <ol class="steps-list">
-            <li><strong>Zaczyn drożdżowy:</strong> W naczyniu rozkrusz świeże drożdże, połącz je z łyżką cukru, 50 ml ciepłego mleka oraz dwiema łyżkami mąki. Całość wymieszaj i odstaw w ciepłe miejsce na ok. 15 minut, aż zaczyn mocno spieni się i urośnie.</li>
-            <li><strong>Wyrabianie ciasta:</strong> Do przesianej mąki wsyp sól, cukier wanilinowy oraz pozostały cukier. Dodaj wyrośnięty rozczyn, ciepłe mleko oraz żółtka. Wyrabiaj ciasto ręcznie lub mikserem z hakami, a pod koniec dolej przestudzone masło. Wyrabiaj aż masa stanie się gładka, elastyczna i zacznie swobodnie odchodzić od dłoni.</li>
-            <li><strong>Wyrastanie:</strong> Ciasto przykryj czystą ściereczką i pozostaw w cieple na około 45–60 minut do podwojenia objętości.</li>
-            <li><strong>Masa serowa i kruszonka:</strong> W misce utrzyj zmielony twaróg z żółtkiem, cukrem i proszkiem budyniowym na gładką masę. W osobnym naczyniu rozetrzyj zimne masło z mąką i cukrem, tworząc drobne grudki kruszonki.</li>
-            <li><strong>Formowanie kołaczy:</strong> Wyrośnięte ciasto krótko odgazuj i podziel na równe porcje (ok. 60–70 g każda). Uformuj okrągłe bułeczki i ułóż je na blasze wyłożonej papierem do pieczenia w sporych odstępach. Przykryj i odczekaj 12 minut.</li>
-            <li><strong>Nadziewanie:</strong> Dnem szklanki oprószonej mąką zrób w środku każdej bułeczki głębokie wgłębienie. Do powstałych dołków nałóż solidną porcję masy serowej.</li>
-            <li><strong>Pieczenie:</strong> Brzegi kołaczy posmaruj roztrzepanym jajkiem, a wierzch obficie posyp przygotowaną kruszonką. Wstaw do nagrzanego do 180°C piekarnika (grzanie góra-dół) i piecz przez 18–22 minuty, aż ładnie się zezłocą. Studź na kratce kuchennej.</li>
-          </ol>
-
-          <div class="cook-note">
-            <strong>Wskazówka gospodyni:</strong> Aby urozmaicić smak kołaczy, na masę serową przed posypaniem kruszonką można nałożyć kleks gęstych powideł śliwkowych lub garść sparzonych rodzynek.
-          </div>
-        </section>
-      </div>
+      <section class="instructions-box">
+        <h2>Sposób przygotowania</h2>
+        <ol class="steps-list">
+          <li><strong>Zaczyn drożdżowy:</strong> W małym naczyniu rozkrusz świeże drożdże, zalej je połową letniego mleka, dosyp łyżkę cukru i 2 łyżki mąki. Całość wymieszaj i odstaw w ciepłe miejsce na ok. 10–15 minut, aby rozczyn zaczął mocno pracować.</li>
+          <li><strong>Wyrabianie ciasta:</strong> Przesiej pozostałą mąkę do obszernej misy, dodaj szczyptę soli, cukier zwykły oraz wanilinowy. Wlej wyrośnięty zaczyn, pozostałe ciepłe mleko, całe jajko i żółtka. Rozpocznij zagniatanie, dolewając pod koniec płynne, lekko przestudzone masło. Wyrabiaj ciasto przez ok. 8–10 minut, aż stanie się elastyczne, miękkie i zacznie łatwo odchodzić od dłoni. Odstaw pod przykryciem na około godzinę do podwojenia objętości.</li>
+          <li><strong>Nadzienie i posypka:</strong> Twaróg dokładnie utrzyj lub zgnieć widelcem z żółtkiem, cukrem pudrem, ekstraktem waniliowym oraz proszkiem budyniowym na gładką konsystencję. Na kruszonkę posiekaj zimne masło z mąką i cukrem, po czym rozetrzyj składniki palcami w drobne grudki i schłodź w lodówce.</li>
+          <li><strong>Formowanie kołaczy:</strong> Wyrośnięte ciasto podziel na równe porcje (ok. 12–14 sztuk), z każdej uformuj zgrabną kulkę i ułóż na blasze wyłożonej papierem do pieczenia w sporych odstępach. Pozostaw na 15 minut do ponownego wyrośnięcia. Dnem szklanki oprószonej mąką zrób w środku każdej bułeczki wyraźne, głębokie wgłębienie.</li>
+          <li><strong>Wykończenie i pieczenie:</strong> Brzegi wyrośniętego ciasta posmaruj roztrzepanym jajkiem. Do wgłębień nałóż sowitą porcję twarogu, a całość obficie posyp przygotowaną kruszonką. Piecz w piekarniku nagrzanym do temperatury 180°C przez 18–22 minuty, aż kołacze uzyskają piękny, złocisty kolor.</li>
+        </ol>
+      </section>
     </div>
-  </main>
+
+    <footer class="recipe-footer">
+      Zapiski z domowego zeszytu z przepisami • Najlepiej smakują lekko przestudzone, prosto z blachy
+    </footer>
+  </div>
 
   <script>
     async function shareRecipePdf() {
