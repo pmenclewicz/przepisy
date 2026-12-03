@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placki twarogowe z bananem</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      padding-top: 64px;
+      font-family: "Georgia", "Times New Roman", serif;
+      background-color: #faf7f2;
+      color: #2b2520;
+      line-height: 1.45;
+    }
+
+    .no-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-wrap: nowrap;
+    }
+
+    @media print {
+      body {
+        padding-top: 0;
+        background: #fff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+
+    .page-container {
+      max-width: 800px;
+      margin: 0 auto 30px auto;
+      background: #ffffff;
+      padding: 28px 32px;
+      border: 1px solid #d9cbbe;
+      border-radius: 6px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 2px solid #8b5e3c;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #4a2c11;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .meta-bar {
+      font-size: 13px;
+      color: #735338;
+      font-style: italic;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .recipe-grid {
+        grid-template-columns: 240px 1fr;
+      }
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #8b5e3c;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-bottom: 1px solid #e0d2c3;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .ingredients-box {
+      background: #faf5ef;
+      border: 1px solid #ede1d3;
+      border-radius: 4px;
+      padding: 14px 16px;
+      height: fit-content;
+    }
+
+    ul.ingredients-list {
+      list-style-type: none;
+    }
+
+    ul.ingredients-list li {
+      font-size: 13.5px;
+      padding: 4px 0;
+      border-bottom: 1px dotted #dfd2c4;
+      line-height: 1.35;
+    }
+
+    ul.ingredients-list li:last-child {
+      border-bottom: none;
+    }
+
+    .instructions-box ol {
+      padding-left: 20px;
+    }
+
+    .instructions-box li {
+      font-size: 13.5px;
+      margin-bottom: 9px;
+      text-align: justify;
+      line-height: 1.4;
+    }
+
+    .notes-box {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #fbf9f5;
+      border-left: 3px solid #8b5e3c;
+      font-size: 12.5px;
+      color: #5a4635;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print" style="position: fixed; top: 8px; right: 8px; max-width: calc(100vw - 16px); background: #fff; padding: 7.2px 9.6px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 9999; font-size: 14.4px;">
+    <button onclick="window.print()" style="background: #8b5e3c; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">🖨️ Drukuj / PDF</button>
+    <button id="sharePdfBtn" onclick="shareRecipePdf()" style="background: #5c3a21; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">📤 Udostępnij</button>
+    <a href="../index.html" style="background: #f4ede4; color: #8b5e3c; text-decoration: none; padding: 6px 9.6px; border-radius: 4px; font-weight: bold; font-size: 13.2px; white-space: nowrap; display: inline-block;">← Powrót</a>
+  </div>
+
+  <div class="page-container">
+    <header>
+      <h1>Placki twarogowe z bananem</h1>
+      <div class="meta-bar">
+        <span>⏱ Czas: ok. 20 min</span>
+        <span>🍳 Ilość: ok. 10–12 placków</span>
+        <span>🥗 Kategoria: Śniadanie / Deser</span>
+      </div>
+    </header>
+
+    <div class="recipe-grid">
+      <div class="ingredients-box">
+        <h2 class="section-title">Składniki</h2>
+        <ul class="ingredients-list">
+          <li><strong>200 g</strong> twarogu (półtłusty lub tłusty)</li>
+          <li><strong>1 szt.</strong> dojrzały banan (ok. 150–180 g)</li>
+          <li><strong>2 szt.</strong> jajka (rozmiar M lub L)</li>
+          <li><strong>3–4 łyżki</strong> mąki pszennej (ok. 60–70 g)</li>
+          <li><strong>1/2 łyżeczki</strong> proszku do pieczenia (opcjonalnie)</li>
+          <li><strong>1 łyżeczka</strong> cukru z wanilią (opcjonalnie)</li>
+          <li><strong>1 szczypta</strong> soli</li>
+          <li><strong>Do smażenia:</strong> masło klarowane lub olej kokosowy / rzepakowy</li>
+        </ul>
+      </div>
+
+      <div class="instructions-box">
+        <h2 class="section-title">Sposób przygotowania</h2>
+        <ol>
+          <li><strong>Przygotowanie bazy:</strong> Dojrzałego banana obrać ze skórki, umieścić w misce i dokładnie rozgnieść widelcem na gładką papkę.</li>
+          <li><strong>Połączenie z serem i jajkami:</strong> Do zgniecionego banana dodać twaróg oraz wbić oba jajka. Całość dokładnie rozdrobnić widelcem lub krótko zblendować na w miarę jednolitą masę (drobne grudki sera są całkowicie dopuszczalne).</li>
+          <li><strong>Dodanie sypkich składników:</strong> Wsypać mąkę pszenną, proszek do pieczenia, szczyptę soli oraz cukier waniliowy. Wymieszać łyżką do uzyskania gęstego, jednolitego ciasta o konsystencji gęstej śmietany.</li>
+          <li><strong>Smażenie:</strong> Dobrze rozgrzać patelnię z niewielką ilością masła klarowanego lub oleju, po czym zmniejszyć płomień na mały lub średni. Nakładać ciasto partiami – po pełnej łyżce stołowej na jeden placek, delikatnie wyrównując kształt.</li>
+          <li><strong>Obracanie:</strong> Placki smażyć powoli przez ok. 2,5–3 minuty z pierwszej strony, aż spód ładnie się zarumieni, a wierzch lekko zetnie. Ostrożnie przewrócić na drugą stronę i dopiekać przez kolejne 1,5–2 minuty.</li>
+          <li><strong>Podanie:</strong> Gotowe racuszki zdjąć z patelni i odsączyć krótko na papierowym ręczniku. Podawać na ciepło – wyśmienicie smakują posypane cukrem pudrem, z dodatkiem jogurtu, miodu lub świeżych owoców.</li>
+        </ol>
+
+        <div class="notes-box">
+          <strong>Wskazówka:</strong> Im dojrzalszy banan (z ciemnymi plamkami na skórce), tym placki będą naturalnie słodsze, dzięki czemu nie wymagają dodatkowego dosładzania.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function shareRecipePdf() {
+        const btn = document.getElementById('sharePdfBtn');
+        const panels = document.querySelectorAll('.no-print');
+        const targetEl = document.querySelector('.page-container') || document.body;
+        const prevPaddingTop = document.body.style.paddingTop;
+        const prevMarginBottom = targetEl.style.marginBottom;
+        const titleText = (document.querySelector('h1')?.innerText || 'przepis').trim();
+        const safeName = titleText.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-').replace(/^-+|-+$/g, '') || 'przepis';
+
+        if (typeof html2pdf === 'undefined') {
+            alert('Nie udało się załadować generatora PDF.');
+            return;
+        }
+
+        const prevLabel = btn ? btn.innerText : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = '⏳ PDF...';
+        }
+        panels.forEach(el => el.style.display = 'none');
+        document.body.style.paddingTop = '0px';
+        targetEl.style.marginBottom = '0px';
+
+        try {
+            const pdfBlob = await html2pdf().set({
+                margin: [8, 8, 8, 8],
+                filename: `${safeName}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 1.5, useCORS: true },
+                pagebreak: { mode: ['avoid-all'] },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(targetEl).outputPdf('blob');
+
+            const pdfFile = new File([pdfBlob], `${safeName}.pdf`, { type: 'application/pdf' });
+
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                await navigator.share({
+                    title: titleText,
+                    files: [pdfFile]
+                });
+            } else {
+                const url = URL.createObjectURL(pdfBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+        } catch (err) {
+            if (err && err.name !== 'AbortError') {
+                console.error('Błąd udostępniania PDF:', err);
+                alert('Błąd PDF: ' + (err && err.message ? err.message : err));
+            }
+        } finally {
+            targetEl.style.marginBottom = prevMarginBottom;
+            document.body.style.paddingTop = prevPaddingTop;
+            panels.forEach(el => el.style.display = '');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = prevLabel || '📤 Udostępnij';
+            }
+        }
+    }
+
+    async function preventScreenSleep() {
+        if ('wakeLock' in navigator) {
+            try {
+                let wakeLock = await navigator.wakeLock.request('screen');
+                document.addEventListener('visibilitychange', async () => {
+                    if (wakeLock !== null && document.visibilityState === 'visible') {
+                        wakeLock = await navigator.wakeLock.request('screen');
+                    }
+                });
+            } catch (err) {
+                console.log(`Błąd Wake Lock: ${err.name}, ${err.message}`);
+            }
+        }
+    }
+    preventScreenSleep();
+  </script>
+</body>
+</html>
