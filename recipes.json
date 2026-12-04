@@ -1,5 +1,11 @@
 [
   {
+    "id": "notatka-kulinarna-przepis-z-cooking-guru",
+    "title": "Notatka Kulinarna: Przepis z Cooking Guru",
+    "file": "przepisy/notatka-kulinarna-przepis-z-cooking-guru.html",
+    "date": "2026-12-04"
+  },
+  {
     "id": "placki-twarogowe-z-bananem",
     "title": "Placki twarogowe z bananem",
     "file": "przepisy/placki-twarogowe-z-bananem.html",

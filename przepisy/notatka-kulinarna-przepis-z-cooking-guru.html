@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Przepis z Cooking Guru</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      padding-top: 64px;
+      margin: 0;
+      background-color: #fcfbf9;
+      color: #2c2523;
+      font-family: "Georgia", "Garamond", "Times New Roman", serif;
+      line-height: 1.5;
+    }
+
+    .no-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-wrap: nowrap;
+    }
+
+    @media print {
+      body {
+        padding-top: 0;
+        background: #fff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+
+    .page-container {
+      max-width: 210mm;
+      min-height: calc(297mm - 20mm);
+      margin: 10px auto;
+      background: #ffffff;
+      padding: 24px 30px;
+      border: 1px solid #dcd4c9;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .inner-border {
+      border: 1px solid #8b5e3c;
+      padding: 20px 24px;
+      height: 100%;
+    }
+
+    .header-section {
+      text-align: center;
+      border-bottom: 2px solid #8b5e3c;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 26px;
+      color: #5c3a21;
+      font-weight: normal;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .source-tag {
+      font-size: 12px;
+      color: #8c7b70;
+      font-style: italic;
+      margin: 0;
+      word-break: break-all;
+    }
+
+    .notice-box {
+      background: #fdfaf5;
+      border-left: 4px solid #8b5e3c;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+      color: #4a3b32;
+    }
+
+    .notice-box strong {
+      color: #5c3a21;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 700px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .page-container {
+        padding: 12px;
+        margin: 0;
+        border: none;
+      }
+      .inner-border {
+        padding: 14px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+    }
+
+    h2 {
+      font-size: 17px;
+      color: #5c3a21;
+      border-bottom: 1px dashed #c4b5a5;
+      padding-bottom: 4px;
+      margin-top: 0;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    ul.ingredients-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    ul.ingredients-list li {
+      padding: 4px 0;
+      border-bottom: 1px dotted #eae3db;
+    }
+
+    ol.steps-list {
+      padding-left: 20px;
+      margin: 0;
+      font-size: 13.5px;
+    }
+
+    ol.steps-list li {
+      margin-bottom: 8px;
+      padding-left: 4px;
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 22px;
+      padding-top: 10px;
+      border-top: 1px solid #eae3db;
+      font-size: 11.5px;
+      color: #9c8e84;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print" style="position: fixed; top: 8px; right: 8px; max-width: calc(100vw - 16px); background: #fff; padding: 7.2px 9.6px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 9999; font-size: 14.4px;">
+    <button onclick="window.print()" style="background: #8b5e3c; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">🖨️ Drukuj / PDF</button>
+    <button id="sharePdfBtn" onclick="shareRecipePdf()" style="background: #5c3a21; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">📤 Udostępnij</button>
+    <a href="../index.html" style="background: #f4ede4; color: #8b5e3c; text-decoration: none; padding: 6px 9.6px; border-radius: 4px; font-weight: bold; font-size: 13.2px; white-space: nowrap; display: inline-block;">← Powrót</a>
+  </div>
+
+  <div class="page-container">
+    <div class="inner-border">
+      
+      <div class="header-section">
+        <h1>Notatka Kulinarna: Przepis z Cooking Guru</h1>
+        <p class="source-tag">Identyfikator zasobu: https://cooking.guru/share/2394487721338903</p>
+      </div>
+
+      <div class="notice-box">
+        <strong>Informacja techniczna:</strong> Asystent nie posiada bezpośredniego połączenia sieciowego z zewnętrzną aplikacją Cooking Guru i nie ma możliwości zdalnego pobrania zawartości podanego odnośnika internetowego. 
+        <br><br>
+        Aby sporządzić wierną stronę tego przepisu do prywatnego przepiśnika, <strong>wklej treść przepisu (listę składników oraz kroki wykonania) bezpośrednio w oknie czatu</strong> lub prześlij zrzut ekranu z aplikacji.
+      </div>
+
+      <div class="content-grid">
+        <section>
+          <h2>Wymagane Składniki</h2>
+          <ul class="ingredients-list">
+            <li><em>Oczekuje na wklejenie listy składników...</em></li>
+            <li>Przykładowa pozycja (gramatura / miara)</li>
+            <li>Kolejne przyprawy lub dodatki</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Sposób Przygotowania</h2>
+          <ol class="steps-list">
+            <li>Otwórz w przeglądarce odnośnik <code>cooking.guru/share/2394487721338903</code>.</li>
+            <li>Zaznacz i skopiuj tekst receptury (składniki wraz ze szczegółowymi instrukcjami).</li>
+            <li>Prześlij skopiowany tekst w kolejnej wiadomości.</li>
+            <li>W odpowiedzi zostanie wygenerowana kompletna, sformatowana notatka kulinarna gotowa do wydruku na jednej stronie A4.</li>
+          </ol>
+        </section>
+      </div>
+
+      <div class="footer-note">
+        Własny zbiór przepisów domowych • Przygotowano do druku formatu A4
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    async function shareRecipePdf() {
+        const btn = document.getElementById('sharePdfBtn');
+        const panels = document.querySelectorAll('.no-print');
+        const targetEl = document.querySelector('.page-container') || document.body;
+        const prevPaddingTop = document.body.style.paddingTop;
+        const prevMarginBottom = targetEl.style.marginBottom;
+        const titleText = (document.querySelector('h1')?.innerText || 'przepis').trim();
+        const safeName = titleText.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-').replace(/^-+|-+$/g, '') || 'przepis';
+
+        if (typeof html2pdf === 'undefined') {
+            alert('Nie udało się załadować generatora PDF.');
+            return;
+        }
+
+        const prevLabel = btn ? btn.innerText : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = '⏳ PDF...';
+        }
+        panels.forEach(el => el.style.display = 'none');
+        document.body.style.paddingTop = '0px';
+        targetEl.style.marginBottom = '0px';
+
+        try {
+            const pdfBlob = await html2pdf().set({
+                margin: [8, 8, 8, 8],
+                filename: `${safeName}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 1.5, useCORS: true },
+                pagebreak: { mode: ['avoid-all'] },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(targetEl).outputPdf('blob');
+
+            const pdfFile = new File([pdfBlob], `${safeName}.pdf`, { type: 'application/pdf' });
+
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                await navigator.share({
+                    title: titleText,
+                    files: [pdfFile]
+                });
+            } else {
+                const url = URL.createObjectURL(pdfBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+        } catch (err) {
+            if (err && err.name !== 'AbortError') {
+                console.error('Błąd udostępniania PDF:', err);
+                alert('Błąd PDF: ' + (err && err.message ? err.message : err));
+            }
+        } finally {
+            targetEl.style.marginBottom = prevMarginBottom;
+            document.body.style.paddingTop = prevPaddingTop;
+            panels.forEach(el => el.style.display = '');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = prevLabel || '📤 Udostępnij';
+            }
+        }
+    }
+
+    async function preventScreenSleep() {
+        if ('wakeLock' in navigator) {
+            try {
+                let wakeLock = await navigator.wakeLock.request('screen');
+                document.addEventListener('visibilitychange', async () => {
+                    if (wakeLock !== null && document.visibilityState === 'visible') {
+                        wakeLock = await navigator.wakeLock.request('screen');
+                    }
+                });
+            } catch (err) {
+                console.log(`Błąd Wake Lock: ${err.name}, ${err.message}`);
+            }
+        }
+    }
+    preventScreenSleep();
+  </script>
+</body>
+</html>
