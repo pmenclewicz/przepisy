@@ -1,9 +1,16 @@
 import os
 import re
+import io
 import json
 import base64
 import requests
 from datetime import datetime
+
+try:
+    from PIL import Image
+    HAS_PIL = True
+except ImportError:
+    HAS_PIL = False
 
 API_KEY_TYPE = os.environ.get("API_KEY_TYPE", "paid")
 INPUT_TYPE = os.environ.get("INPUT_TYPE", "url")
@@ -12,6 +19,33 @@ CUSTOM_TITLE = os.environ.get("CUSTOM_TITLE", "").strip()
 
 if not RECIPE_INPUT:
     raise ValueError("Brak danych wejściowych z przepisem!")
+
+def compress_data_url_image(data_url, max_side=1600, quality=82):
+    if not HAS_PIL or not data_url.startswith("data:image/") or "," not in data_url:
+        return data_url
+    try:
+        header, encoded = data_url.split(",", 1)
+        raw_bytes = base64.b64decode(encoded)
+        with Image.open(io.BytesIO(raw_bytes)) as img:
+            if img.mode in ("RGBA", "P"):
+                img = img.convert("RGB")
+            elif img.mode != "RGB":
+                img = img.convert("RGB")
+            w, h = img.size
+            if max(w, h) > max_side:
+                if w >= h:
+                    new_w = max_side
+                    new_h = max(1, int(h * (max_side / w)))
+                else:
+                    new_h = max_side
+                    new_w = max(1, int(w * (max_side / h)))
+                img = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
+            out = io.BytesIO()
+            img.save(out, format="JPEG", quality=quality, optimize=True)
+            new_b64 = base64.b64encode(out.getvalue()).decode("utf-8")
+            return f"data:image/jpeg;base64,{new_b64}"
+    except Exception:
+        return data_url
 
 def slugify(text):
     text = text.lower().strip()
@@ -149,7 +183,8 @@ if API_KEY_TYPE == "groq":
         messages_content.append({"type": "text", "text": prompt_base})
         image_parts = RECIPE_INPUT.split("|||")
         for img_data in image_parts:
-            if img_data.strip():
+            img_data = compress_data_url_image(img_data.strip())
+            if img_data:
                 messages_content.append({
                     "type": "image_url",
                     "image_url": {"url": img_data}
@@ -194,7 +229,8 @@ else:
     if INPUT_TYPE == "image":
         image_parts = RECIPE_INPUT.split("|||")
         for img_data in image_parts:
-            if not img_data.strip():
+            img_data = compress_data_url_image(img_data.strip())
+            if not img_data:
                 continue
             header, encoded = img_data.split(",", 1)
             mime_type = header.split(";")[0].replace("data:", "")
