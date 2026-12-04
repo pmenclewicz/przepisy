@@ -51,7 +51,10 @@ jobs:
           
           git pull --rebase origin main || true
           
-          git add przepisy/ recipes.json
+          git add -A przepisy/ recipes.json
+          if [ -d tmp_uploads ]; then
+            git add -A tmp_uploads/
+          fi
           git status
           
           git diff-index --quiet HEAD || git commit -m "Automatycznie dodano nowy przepis"
