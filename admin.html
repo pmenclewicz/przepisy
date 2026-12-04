@@ -279,16 +279,31 @@ document.getElementById("adminForm").addEventListener("submit", async (e) => {
             return;
         }
         
-        const isMulti = selectedFilesArray.length > 1;
-        const maxSide = isMulti ? 600 : 800;
-        const quality = isMulti ? 0.35 : 0.5;
+        const compressedFiles = [];
+        for (let i = 0; i < selectedFilesArray.length; i++) {
+            const compressedDataUrl = await resizeAndCompressImage(selectedFilesArray[i], 1000, 0.7);
+            const base64Content = compressedDataUrl.split(",")[1];
+            const filePath = `tmp_uploads/scan_${Date.now()}_${i + 1}.jpg`;
 
-        let compressedImages = [];
-        for (let file of selectedFilesArray) {
-            let compressed = await resizeAndCompressImage(file, maxSide, quality);
-            compressedImages.push(compressed);
+            const uploadRes = await fetch(`https://api.github.com/repos/${REPO}/contents/${filePath}`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Accept': 'application/vnd.github.v3+json',
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: `Dodaj tymczasowe zdjęcie przepisu ${i + 1}`,
+                    content: base64Content
+                })
+            });
+
+            if (!uploadRes.ok) {
+                throw new Error(`Nie udało się wgrać zdjęcia ${i + 1} (HTTP ${uploadRes.status})`);
+            }
+            compressedFiles.push(filePath);
         }
-        inputData = compressedImages.join("|||");
+        inputData = compressedFiles.join("|||");
     }
 
     try {
