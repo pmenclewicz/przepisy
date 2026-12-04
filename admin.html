@@ -236,7 +236,7 @@ function switchTab(mode) {
 
 function handleFilesSelected(input) {
     if (input.files && input.files.length > 0) {
-        selectedFilesArray = Array.from(input.files).slice(0, 2);
+        selectedFilesArray = Array.from(input.files).slice(0, 5);
         let names = selectedFilesArray.map(f => f.name).join(", ");
         document.getElementById('fileInfo').innerHTML = `✅ <b>Wybrano plików (${selectedFilesArray.length}):</b> ${names}`;
     }
