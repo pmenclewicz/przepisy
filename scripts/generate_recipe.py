@@ -2,6 +2,7 @@ import os
 import re
 import io
 import json
+import shutil
 import base64
 import requests
 from datetime import datetime
@@ -46,6 +47,21 @@ def compress_data_url_image(data_url, max_side=1600, quality=82):
             return f"data:image/jpeg;base64,{new_b64}"
     except Exception:
         return data_url
+
+def load_image_item_as_data_url(item):
+    item = item.strip()
+    if not item:
+        return ""
+    if item.startswith("data:image/"):
+        return compress_data_url_image(item)
+    if os.path.isfile(item):
+        with open(item, "rb") as f:
+            raw_bytes = f.read()
+        ext = os.path.splitext(item)[1].lower()
+        mime = "image/png" if ext == ".png" else ("image/webp" if ext == ".webp" else "image/jpeg")
+        data_url = f"data:{mime};base64,{base64.b64encode(raw_bytes).decode('utf-8')}"
+        return compress_data_url_image(data_url)
+    raise FileNotFoundError(f"Nie znaleziono pliku zdjęcia: {item}")
 
 def slugify(text):
     text = text.lower().strip()
@@ -182,8 +198,8 @@ if API_KEY_TYPE == "groq":
     if INPUT_TYPE == "image":
         messages_content.append({"type": "text", "text": prompt_base})
         image_parts = RECIPE_INPUT.split("|||")
-        for img_data in image_parts:
-            img_data = compress_data_url_image(img_data.strip())
+        for item in image_parts:
+            img_data = load_image_item_as_data_url(item)
             if img_data:
                 messages_content.append({
                     "type": "image_url",
@@ -228,8 +244,8 @@ else:
 
     if INPUT_TYPE == "image":
         image_parts = RECIPE_INPUT.split("|||")
-        for img_data in image_parts:
-            img_data = compress_data_url_image(img_data.strip())
+        for item in image_parts:
+            img_data = load_image_item_as_data_url(item)
             if not img_data:
                 continue
             header, encoded = img_data.split(",", 1)
@@ -300,5 +316,20 @@ recipes.insert(0, new_entry)
 
 with open(recipes_file, "w", encoding="utf-8") as f:
     json.dump(recipes, f, ensure_ascii=False, indent=2)
+
+# SPRZĄTANIE TYMCZASOWYCH PLIKÓW Z TMP_UPLOADS
+if INPUT_TYPE == "image":
+    for item in RECIPE_INPUT.split("|||"):
+        path = item.strip()
+        if path and not path.startswith("data:image/") and os.path.exists(path):
+            try:
+                os.remove(path)
+            except Exception:
+                pass
+if os.path.isdir("tmp_uploads") and not os.listdir("tmp_uploads"):
+    try:
+        os.rmdir("tmp_uploads")
+    except Exception:
+        pass
 
 print(f"Pomyślnie wygenerowano przepis: '{recipe_title}' w pliku {html_file_path}")
