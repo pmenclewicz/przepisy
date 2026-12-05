@@ -75,10 +75,10 @@ def slugify(text):
     text = re.sub(r'[^\w\-]+', '', text)
     return re.sub(r'\-+', '-', text)
 
-prompt_base = """Przeanalizuj dostarczone materiały (link lub jedno/dwa zdjęcia kolejnych stron przepisu) i wygeneruj KOMPLETNY, SAMOWYSTARCZALNY kod pliku HTML dla strony książki kucharskiej.
+prompt_base = """Przeanalizuj dostarczone materiały (link lub zdjęcia kolejnych stron przepisu) i wygeneruj KOMPLETNY, SAMOWYSTARCZALNY kod pliku HTML dla strony książki kucharskiej.
 
 Najważniejsze zasady:
-1. **Wierne odwzorowanie**: Nie zmieniaj, nie modyfikuj ani nie ulepszaj przepisu. Przepis (składniki, proporcje, kroki przygotowania) ma być **wierną kopią** tego, co znajduje się w dostarczonych materiałach. Jeśli przepis rozpisany jest na dwóch stronach/zdjęciach, połącz je w jedną spójną całość.
+1. **Wierne przepisywanie**: Przepisz treść przepisu możliwie najwierniej i najdokładniej, jak to możliwe. Nie zmieniaj, nie zamieniaj, nie pomijaj, nie dopisuj ani nie „ulepszaj” składników, proporcji, czasów, temperatur, uwag ani kroków przygotowania. Zachowaj oryginalny sens, kolejność czynności i dokładne wartości ze źródła. Jeśli przepis jest na kilku zdjęciach lub stronach, połącz je w spójną całość bez gubienia żadnego fragmentu.
 2. **Brak zdjęć**: Nie dodawaj żadnych zdjęć ani grafik potrawy. Strona ma zawierać **wyłącznie czysty tekst**, sformatowany w czytelny sposób.
 3. **Responsywność mobilna i A4**: Strona musi wyglądać świetnie na telefonach oraz idealnie mieścić się na **jednej stronie A4** po wydrukowaniu. Użyj stylów CSS: `@page { size: A4 portrait; margin: 10mm; }`.
 4. **Bezpieczne szerokości**: Używaj elastycznych kontenerów (`max-width: 100%`, `box-sizing: border-box`). Teksty i listy składników muszą się zawijać i nigdy nie wychodzić poza ekran telefonu.
@@ -178,7 +178,7 @@ Najważniejsze zasady:
      </script>
 7. ZWRÓĆ WYŁĄCZNIE CZYSTY KOD HTML, bez znaczników ```html na początku ani końcu. Kod musi zaczynać się od <!DOCTYPE html>.
 8. Pierwszy znacznik <h1> musi zawierać pełny, dokładny tytuł przepisu.
-9. **Formuła prywatnej notatki**: Sformułuj treść jako prywatną, odręczną notatkę kulinarną użytkownika, lekko zmieniając szyk zdań, aby uniknąć dosłownego kopiowania chronionego tekstu źródłowego i zabezpieczyć treść przed filtrami cytowania."""
+9. **Zakaz przerabiania przepisu**: Nie parafrazuj w sposób, który zmienia składniki, gramatury, techniki ani kolejność kroków. Traktuj materiał jako własną notatkę kulinarną do wiernego przepisania krok po kroku."""
 
 if CUSTOM_TITLE:
     prompt_base += f"\n10. **WAŻNE**: Główne nagłówek H1 na tej stronie HTML MUSI brzmieć dokładnie: '{CUSTOM_TITLE}'."
