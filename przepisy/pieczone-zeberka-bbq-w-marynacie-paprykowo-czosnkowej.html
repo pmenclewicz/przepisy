@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pieczone żeberka BBQ – Notatka z przepisu Książula</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      padding-top: 64px;
+      margin: 0;
+      background-color: #fbf9f5;
+      color: #2b2520;
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.5;
+    }
+
+    .no-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-wrap: nowrap;
+    }
+
+    @media print {
+      body {
+        padding-top: 0;
+        background-color: #fff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+
+    .page-container {
+      max-width: 780px;
+      margin: 16px auto 30px auto;
+      background: #ffffff;
+      padding: 32px 36px;
+      border: 1px solid #dfd7cc;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    .header-section {
+      text-align: center;
+      border-bottom: 2px solid #8b5e3c;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+
+    .sub-tag {
+      font-size: 11.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #8b5e3c;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      color: #3b2314;
+      font-size: 26px;
+      font-weight: normal;
+      letter-spacing: 0.5px;
+      line-height: 1.25;
+    }
+
+    .recipe-meta {
+      font-style: italic;
+      color: #6d6257;
+      font-size: 13.5px;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .page-container {
+        padding: 20px 16px;
+        margin: 8px;
+      }
+    }
+
+    .box-card {
+      background: #faf6f0;
+      border-left: 3px solid #8b5e3c;
+      padding: 14px 16px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      color: #5c3a21;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-bottom: 1px dashed #d5c4b1;
+      padding-bottom: 4px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    li {
+      padding: 3.5px 0;
+      position: relative;
+      padding-left: 18px;
+      font-size: 14.5px;
+      word-break: break-word;
+    }
+
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: #8b5e3c;
+      font-weight: bold;
+    }
+
+    .steps-section {
+      margin-top: 10px;
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ol li {
+      padding: 6px 0;
+      padding-left: 6px;
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    ol li::before {
+      content: none;
+    }
+
+    .notes-box {
+      margin-top: 20px;
+      background: #fdfaf7;
+      border: 1px dashed #c4b3a1;
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #55483f;
+      font-style: italic;
+    }
+
+    .notes-box strong {
+      font-style: normal;
+      color: #442a17;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print" style="position: fixed; top: 8px; right: 8px; max-width: calc(100vw - 16px); background: #fff; padding: 7.2px 9.6px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 9999; font-size: 14.4px;">
+    <button onclick="window.print()" style="background: #8b5e3c; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">🖨️ Drukuj / PDF</button>
+    <button id="sharePdfBtn" onclick="shareRecipePdf()" style="background: #5c3a21; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">📤 Udostępnij</button>
+    <a href="../index.html" style="background: #f4ede4; color: #8b5e3c; text-decoration: none; padding: 6px 9.6px; border-radius: 4px; font-weight: bold; font-size: 13.2px; white-space: nowrap; display: inline-block;">← Powrót</a>
+  </div>
+
+  <div class="page-container">
+    <div class="header-section">
+      <div class="sub-tag">Notatnik Kulinarny • Dania Mięsne</div>
+      <h1>Pieczone żeberka BBQ w marynacie paprykowo-czosnkowej</h1>
+      <div class="recipe-meta">Pieczenie metodą wolną: 3 godziny w 130°C + karmelizacja glazury w 190°C</div>
+    </div>
+
+    <div class="grid-layout">
+      <div class="box-card">
+        <h2>Mięso i marynata</h2>
+        <ul>
+          <li>Żeberka wieprzowe (porcja bazowa)</li>
+          <li>2 łyżeczki czosnku mielonego / suszonego</li>
+          <li>2 łyżeczki papryki wędzonej</li>
+          <li>2 łyżeczki papryki ostrej</li>
+          <li>Odrobina soli (do smaku)</li>
+          <li>Odrobina świeżo mielonego pieprzu</li>
+        </ul>
+      </div>
+
+      <div class="box-card">
+        <h2>Składniki na glazurę</h2>
+        <ul>
+          <li>Sos barbecue (BBQ) – baza glazury</li>
+          <li>Niewielka ilość miodu</li>
+          <li>Odrobina wody (do rozrzedzenia)</li>
+          <li>Kapka ostrego sosu (dla zaostrzenia smaku)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="steps-section">
+      <div class="box-card" style="border-left-color: #5c3a21;">
+        <h2>Sposób przygotowania</h2>
+        <ol>
+          <li><strong>Przyprawienie mięsa:</strong> Oczyszczone żeberka dokładnie natrzeć przygotowaną mieszanką czosnku, wędzonej papryki, ostrej papryki, soli oraz czarnego pieprzu, tak by przyprawy równomiernie pokryły całą powierzchnię.</li>
+          <li><strong>Wolne pieczenie:</strong> Mięso wstawić do piekarnika rozgrzanego do temperatury <strong>130°C</strong> i piec przez <strong>3 godziny</strong>, aż zmięknie i nabierze kruchości.</li>
+          <li><strong>Przygotowanie glazury:</strong> W miseczce dokładnie wymieszać ulubiony sos BBQ, odrobinę miodu, kroplę pikantnego sosu oraz odrobinę wody, uzyskując jednolitą, lśniącą emulsję.</li>
+          <li><strong>Zapiekanie z glazurą:</strong> Po upływie 3 godzin podnieść temperaturę piekarnika do <strong>190°C</strong>. Żeberka obficie posmarować glazurą i dopiekać, obracając dwukrotnie (2 obroty) oraz podlewając lub smarując glazurą z każdej strony, aż sos ładnie się przypiecze i skarmelizuje.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="notes-box">
+      <strong>Osobiste uwagi:</strong> Przepis inspirowany recepturą Książula (wzbogaconą wcześniej modyfikacjami podpatrzonymi od @topgarpl). Sprawdzony sposób na idealnie miękkie, soczyste i wyraziste mięso z chrupiącą, lepką glazurą.
+    </div>
+  </div>
+
+  <script>
+    async function shareRecipePdf() {
+      const btn = document.getElementById('sharePdfBtn');
+      const panels = document.querySelectorAll('.no-print');
+      const targetEl = document.querySelector('.page-container') || document.body;
+      const prevPaddingTop = document.body.style.paddingTop;
+      const prevMarginBottom = targetEl.style.marginBottom;
+      const titleText = (document.querySelector('h1')?.innerText || 'przepis').trim();
+      const safeName = titleText.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-').replace(/^-+|-+$/g, '') || 'przepis';
+
+      if (typeof html2pdf === 'undefined') {
+        alert('Nie udało się załadować generatora PDF.');
+        return;
+      }
+
+      const prevLabel = btn ? btn.innerText : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = '⏳ PDF...';
+      }
+      panels.forEach(el => el.style.display = 'none');
+      document.body.style.paddingTop = '0px';
+      targetEl.style.marginBottom = '0px';
+
+      try {
+        const pdfBlob = await html2pdf().set({
+          margin: [8, 8, 8, 8],
+          filename: `${safeName}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 1.5, useCORS: true },
+          pagebreak: { mode: ['avoid-all'] },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(targetEl).outputPdf('blob');
+
+        const pdfFile = new File([pdfBlob], `${safeName}.pdf`, { type: 'application/pdf' });
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({
+            title: titleText,
+            files: [pdfFile]
+          });
+        } else {
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${safeName}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          console.error('Błąd udostępniania PDF:', err);
+          alert('Błąd PDF: ' + (err && err.message ? err.message : err));
+        }
+      } finally {
+        targetEl.style.marginBottom = prevMarginBottom;
+        document.body.style.paddingTop = prevPaddingTop;
+        panels.forEach(el => el.style.display = '');
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = prevLabel || '📤 Udostępnij';
+        }
+      }
+    }
+
+    async function preventScreenSleep() {
+      if ('wakeLock' in navigator) {
+        try {
+          let wakeLock = await navigator.wakeLock.request('screen');
+          document.addEventListener('visibilitychange', async () => {
+            if (wakeLock !== null && document.visibilityState === 'visible') {
+              wakeLock = await navigator.wakeLock.request('screen');
+            }
+          });
+        } catch (err) {
+          console.log(`Błąd Wake Lock: ${err.name}, ${err.message}`);
+        }
+      }
+    }
+    preventScreenSleep();
+  </script>
+</body>
+</html>
