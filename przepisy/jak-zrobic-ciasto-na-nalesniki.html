@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jak zrobić ciasto na naleśniki</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      padding-top: 64px;
+      font-family: "Georgia", "Times New Roman", serif;
+      background-color: #faf8f5;
+      color: #2c2523;
+      line-height: 1.45;
+      font-size: 13.5px;
+    }
+
+    .no-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-wrap: nowrap;
+    }
+
+    @media print {
+      body {
+        padding-top: 0;
+        background: #fff;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        background: #fff !important;
+      }
+    }
+
+    .page-container {
+      max-width: 800px;
+      margin: 0 auto 20px auto;
+      background: #ffffff;
+      border: 1px solid #dcd4c7;
+      padding: 24px 28px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 2px solid #8b5e3c;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: normal;
+      color: #4a2c16;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 12.5px;
+      color: #6e5d53;
+      font-style: italic;
+      flex-wrap: wrap;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .ingredients-box {
+      background: #fdfaf6;
+      border: 1px solid #e8dec8;
+      border-radius: 4px;
+      padding: 12px 14px;
+      height: fit-content;
+    }
+
+    h2 {
+      font-size: 15px;
+      color: #633e24;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 1px solid #e8dec8;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+      position: relative;
+      padding-left: 14px;
+      font-size: 13px;
+    }
+
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #8b5e3c;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .instructions-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    ol li {
+      padding-left: 4px;
+      margin-bottom: 8px;
+      line-height: 1.4;
+      font-size: 13px;
+    }
+
+    ol li::before {
+      display: none;
+    }
+
+    .tips-box {
+      margin-top: 10px;
+      background: #fcf9f2;
+      border-left: 3px solid #8b5e3c;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #55443a;
+    }
+
+    .tips-box strong {
+      color: #4a2c16;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print" style="position: fixed; top: 8px; right: 8px; max-width: calc(100vw - 16px); background: #fff; padding: 7.2px 9.6px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 9999; font-size: 14.4px;">
+    <button onclick="window.print()" style="background: #8b5e3c; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">🖨️ Drukuj / PDF</button>
+    <button id="sharePdfBtn" onclick="shareRecipePdf()" style="background: #5c3a21; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">📤 Udostępnij</button>
+    <a href="../index.html" style="background: #f4ede4; color: #8b5e3c; text-decoration: none; padding: 6px 9.6px; border-radius: 4px; font-weight: bold; font-size: 13.2px; white-space: nowrap; display: inline-block;">← Powrót</a>
+  </div>
+
+  <div class="page-container">
+    <header>
+      <h1>Jak zrobić ciasto na naleśniki</h1>
+      <div class="meta-bar">
+        <span>⏱️ Przygotowanie: ok. 10 min</span>
+        <span>🍳 Czas smażenia: ok. 15 min</span>
+        <span>🍽️ Ilość: ok. 8–10 sztuk (patelnia 22–24 cm)</span>
+      </div>
+    </header>
+
+    <div class="content-grid">
+      <aside class="ingredients-box">
+        <h2>Składniki</h2>
+        <ul>
+          <li><strong>1 szklanka mąki pszennej</strong> (np. tortowej lub typ 500) – ok. 160 g</li>
+          <li><strong>1 szklanka mleka</strong> (lekko podgrzanego lub w temp. pokojowej) – 250 ml</li>
+          <li><strong>3/4 szklanki wody</strong> (najlepiej gazowanej) – ok. 180 ml</li>
+          <li><strong>2 jajka</strong> (rozmiar M lub L)</li>
+          <li><strong>3 łyżki oleju roślinnego</strong> lub roztopionego masła – ok. 30 g</li>
+          <li><strong>1 mała szczypta soli</strong></li>
+        </ul>
+      </aside>
+
+      <main class="instructions-box">
+        <h2>Sposób przygotowania</h2>
+        <ol>
+          <li><strong>Łączenie składników:</strong> Do wysokiego naczynia lub miski wbij 2 jajka, wlej 1 szklankę mleka, 3/4 szklanki wody gazowanej oraz 3 łyżki oleju roślinnego (lub roztopionego masła). Wsyp 1 szklankę przesianej mąki pszennej oraz dodaj szczyptę soli.</li>
+          <li><strong>Miksowanie:</strong> Całość dokładnie zmiksuj mikserem lub wymieszaj rózgą kuchenną na najwyższych obrotach przez około 1–2 minuty, aż uzyskasz jednolitą, gładką masę o konsystencji rzadkiej śmietanki, bez jakichkolwiek grudek.</li>
+          <li><strong>Odpoczynek ciasta:</strong> Odstaw ciasto na co najmniej 15–20 minut (najlepiej na 30 minut) w temperaturze pokojowej. W tym czasie gluten zawarty w mące napęcznieje, dzięki czemu naleśniki będą bardziej elastyczne, delikatne i nie będą pękać podczas zwijania.</li>
+          <li><strong>Rozgrzanie patelni:</strong> Dobrze rozgrzej suchą patelnię o nieprzywierającej powierzchni (np. teflonową lub naleśnikową). Przed usmażeniem pierwszego naleśnika możesz delikatnie posmarować dno patelni odrobiną oleju za pomocą pędzelka kuchennego lub papierowego ręcznika.</li>
+          <li><strong>Smażenie:</strong> Zamieszaj ciasto chochelką. Nabierz porcję ciasta (zwykle nieco ponad pół chochelki) i wylewaj na środek gorącej patelni, jednocześnie obracając patelnią pod kątem w dłoni, aby ciasto równomiernie i cienko pokryło całe dno.</li>
+          <li><strong>Obracanie:</strong> Smaż na średniej mocy palnika przez około 60–90 sekund, aż brzegi naleśnika zaczną delikatnie odstawać od krawędzi, a spód ładnie się zezłoci. Podważ naleśnik łopatką, obróć na drugą stronę i dopiekaj jeszcze przez około 30–45 sekund.</li>
+          <li><strong>Podanie:</strong> Gotowy naleśnik zsuń na duży talerz. W ten sam sposób usmaż pozostałe naleśniki, układając je jeden na drugim w stos. Aby pozostały miękkie i ciepłe, możesz przykryć talerz miską lub drugim talerzem. Podawaj na słodko lub na wytrawnie.</li>
+        </ol>
+
+        <div class="tips-box">
+          <strong>Wskazówka:</strong> Dodatek wody gazowanej sprawia, że naleśniki są puszyste, lekkie i delikatne. Jeśli ciasto po odpoczynku za bardzo zgęstnieje, dolej 1–2 łyżki wody gazowanej i krótko wymieszaj.
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    async function shareRecipePdf() {
+        const btn = document.getElementById('sharePdfBtn');
+        const panels = document.querySelectorAll('.no-print');
+        const targetEl = document.querySelector('.page-container') || document.body;
+        const prevPaddingTop = document.body.style.paddingTop;
+        const prevMarginBottom = targetEl.style.marginBottom;
+        const titleText = (document.querySelector('h1')?.innerText || 'przepis').trim();
+        const safeName = titleText.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-').replace(/^-+|-+$/g, '') || 'przepis';
+
+        if (typeof html2pdf === 'undefined') {
+            alert('Nie udało się załadować generatora PDF.');
+            return;
+        }
+
+        const prevLabel = btn ? btn.innerText : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = '⏳ PDF...';
+        }
+        panels.forEach(el => el.style.display = 'none');
+        document.body.style.paddingTop = '0px';
+        targetEl.style.marginBottom = '0px';
+
+        try {
+            const pdfBlob = await html2pdf().set({
+                margin: [8, 8, 8, 8],
+                filename: `${safeName}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 1.5, useCORS: true },
+                pagebreak: { mode: ['avoid-all'] },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(targetEl).outputPdf('blob');
+
+            const pdfFile = new File([pdfBlob], `${safeName}.pdf`, { type: 'application/pdf' });
+
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+                await navigator.share({
+                    title: titleText,
+                    files: [pdfFile]
+                });
+            } else {
+                const url = URL.createObjectURL(pdfBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+        } catch (err) {
+            if (err && err.name !== 'AbortError') {
+                console.error('Błąd udostępniania PDF:', err);
+                alert('Błąd PDF: ' + (err && err.message ? err.message : err));
+            }
+        } finally {
+            targetEl.style.marginBottom = prevMarginBottom;
+            document.body.style.paddingTop = prevPaddingTop;
+            panels.forEach(el => el.style.display = '');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = prevLabel || '📤 Udostępnij';
+            }
+        }
+    }
+
+    async function preventScreenSleep() {
+        if ('wakeLock' in navigator) {
+            try {
+                let wakeLock = await navigator.wakeLock.request('screen');
+                document.addEventListener('visibilitychange', async () => {
+                    if (wakeLock !== null && document.visibilityState === 'visible') {
+                        wakeLock = await navigator.wakeLock.request('screen');
+                    }
+                });
+            } catch (err) {
+                console.log(`Błąd Wake Lock: ${err.name}, ${err.message}`);
+            }
+        }
+    }
+    preventScreenSleep();
+  </script>
+</body>
+</html>
