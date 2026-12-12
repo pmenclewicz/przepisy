@@ -78,7 +78,7 @@ def slugify(text):
 prompt_base = """Przeanalizuj dostarczone materiały (link lub zdjęcia kolejnych stron przepisu) i wygeneruj KOMPLETNY, SAMOWYSTARCZALNY kod pliku HTML dla strony książki kucharskiej.
 
 Najważniejsze zasady:
-1. **Wierne przepisywanie**: Przepisz treść przepisu możliwie najwierniej i najdokładniej, jak to możliwe. Nie zmieniaj, nie zamieniaj, nie pomijaj, nie dopisuj ani nie „ulepszaj” składników, proporcji, czasów, temperatur, uwag ani kroków przygotowania. Zachowaj oryginalny sens, kolejność czynności i dokładne wartości ze źródła. Jeśli przepis jest na kilku zdjęciach lub stronach, połącz je w spójną całość bez gubienia żadnego fragmentu.
+1. **Ścisłe, wierne odwzorowanie**: Odwzoruj przepis dokładnie tak, jak jest podany w źródle. Zachowaj wszystkie składniki, dokładne ilości i jednostki, czasy, temperatury, kolejność kroków oraz wszystkie szczegóły i uwagi. Nic nie zmieniaj, nie zamieniaj, nie skracaj, nie rozwijaj po swojemu, nie pomijaj i nie „poprawiaj” kulinarnie. Jeśli przepis jest na kilku zdjęciach lub stronach, połącz je w spójną całość bez gubienia żadnego elementu.
 2. **Brak zdjęć**: Nie dodawaj żadnych zdjęć ani grafik potrawy. Strona ma zawierać **wyłącznie czysty tekst**, sformatowany w czytelny sposób.
 3. **Responsywność mobilna i A4**: Strona musi wyglądać świetnie na telefonach oraz idealnie mieścić się na **jednej stronie A4** po wydrukowaniu. Użyj stylów CSS: `@page { size: A4 portrait; margin: 10mm; }`.
 4. **Bezpieczne szerokości**: Używaj elastycznych kontenerów (`max-width: 100%`, `box-sizing: border-box`). Teksty i listy składników muszą się zawijać i nigdy nie wychodzić poza ekran telefonu.
@@ -178,7 +178,7 @@ Najważniejsze zasady:
      </script>
 7. ZWRÓĆ WYŁĄCZNIE CZYSTY KOD HTML, bez znaczników ```html na początku ani końcu. Kod musi zaczynać się od <!DOCTYPE html>.
 8. Pierwszy znacznik <h1> musi zawierać pełny, dokładny tytuł przepisu.
-9. **Zakaz przerabiania przepisu**: Nie parafrazuj w sposób, który zmienia składniki, gramatury, techniki ani kolejność kroków. Traktuj materiał jako własną notatkę kulinarną do wiernego przepisania krok po kroku."""
+9. **Zakaz dowolnej modyfikacji przepisu**: Nie zmieniaj składników, proporcji, metod, temperatur, czasów ani kolejności kroków. Traktuj materiał jako prywatną notatkę do wiernego odtworzenia — jeśli trzeba uniknąć dosłownego kopiowania całych akapitów, rób to wyłącznie kosmetycznie dla stylu notatki, bez żadnej zmiany merytorycznej przepisu."""
 
 if CUSTOM_TITLE:
     prompt_base += f"\n10. **WAŻNE**: Główne nagłówek H1 na tej stronie HTML MUSI brzmieć dokładnie: '{CUSTOM_TITLE}'."
@@ -212,7 +212,7 @@ if API_KEY_TYPE == "groq":
     payload = {
         "model": "qwen/qwen3.8-27b",
         "messages": [{"role": "user", "content": messages_content}],
-        "temperature": 0.2
+        "temperature": 0.0
     }
     
     headers = {
@@ -262,7 +262,10 @@ else:
     MODEL_NAME = "gemini-3.8-flash"
     gemini_url = "https://" + "generativelanguage.googleapis.com" + f"/v1beta/models/{MODEL_NAME}:generateContent?key={GEMINI_API_KEY}"
 
-    payload = {"contents": [{"parts": contents_payload}]}
+    payload = {
+        "contents": [{"parts": contents_payload}],
+        "generationConfig": {"temperature": 0.0}
+    }
     response = requests.post(gemini_url, json=payload)
     
     if not response.ok:
