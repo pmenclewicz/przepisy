@@ -75,10 +75,10 @@ def slugify(text):
     text = re.sub(r'[^\w\-]+', '', text)
     return re.sub(r'\-+', '-', text)
 
-prompt_base = """Przeanalizuj dostarczone materiały (link lub zdjęcia kolejnych stron przepisu) i wygeneruj KOMPLETNY, SAMOWYSTARCZALNY kod pliku HTML dla strony książki kucharskiej.
+prompt_base = """Przepisz wiernie przepis z dostarczonych materiałów (link lub zdjęcia kolejnych stron przepisu) i wygeneruj KOMPLETNY, SAMOWYSTARCZALNY kod pliku HTML dla strony książki kucharskiej.
 
 Najważniejsze zasady:
-1. **Ścisłe, wierne odwzorowanie**: Odwzoruj przepis dokładnie tak, jak jest podany w źródle. Zachowaj wszystkie składniki, dokładne ilości i jednostki, czasy, temperatury, kolejność kroków oraz wszystkie szczegóły i uwagi. Nic nie zmieniaj, nie zamieniaj, nie skracaj, nie rozwijaj po swojemu, nie pomijaj i nie „poprawiaj” kulinarnie. Jeśli przepis jest na kilku zdjęciach lub stronach, połącz je w spójną całość bez gubienia żadnego elementu.
+1. **Przepisanie 1:1 (bez zmian merytorycznych)**: Przepisz przepis dokładnie tak, jak widnieje w źródle. Zachowaj wszystkie składniki, dokładne ilości, jednostki, czasy, temperatury, kolejność kroków oraz treść instrukcji. Nie zmieniaj składników ani proporcji, nie łącz ani nie rozbijaj kroków po swojemu, nie dopisuj własnych porad ani zamienników i niczego nie pomijaj. Jeśli przepis jest na kilku zdjęciach lub stronach, połącz je w spójną całość zgodnie z kolejnością stron.
 2. **Brak zdjęć**: Nie dodawaj żadnych zdjęć ani grafik potrawy. Strona ma zawierać **wyłącznie czysty tekst**, sformatowany w czytelny sposób.
 3. **Responsywność mobilna i A4**: Strona musi wyglądać świetnie na telefonach oraz idealnie mieścić się na **jednej stronie A4** po wydrukowaniu. Użyj stylów CSS: `@page { size: A4 portrait; margin: 10mm; }`.
 4. **Bezpieczne szerokości**: Używaj elastycznych kontenerów (`max-width: 100%`, `box-sizing: border-box`). Teksty i listy składników muszą się zawijać i nigdy nie wychodzić poza ekran telefonu.
@@ -178,7 +178,7 @@ Najważniejsze zasady:
      </script>
 7. ZWRÓĆ WYŁĄCZNIE CZYSTY KOD HTML, bez znaczników ```html na początku ani końcu. Kod musi zaczynać się od <!DOCTYPE html>.
 8. Pierwszy znacznik <h1> musi zawierać pełny, dokładny tytuł przepisu.
-9. **Zakaz dowolnej modyfikacji przepisu**: Nie zmieniaj składników, proporcji, metod, temperatur, czasów ani kolejności kroków. Traktuj materiał jako prywatną notatkę do wiernego odtworzenia — jeśli trzeba uniknąć dosłownego kopiowania całych akapitów, rób to wyłącznie kosmetycznie dla stylu notatki, bez żadnej zmiany merytorycznej przepisu."""
+9. **Zakaz przerabiania i dopisywania**: Nie zmieniaj sensu, składników, ilości, czasów, temperatur ani kroków ze źródła i nie dodawaj własnych komentarzy kulinarnych ani „ulepszeń”, których nie ma w materiale."""
 
 if CUSTOM_TITLE:
     prompt_base += f"\n10. **WAŻNE**: Główne nagłówek H1 na tej stronie HTML MUSI brzmieć dokładnie: '{CUSTOM_TITLE}'."
