@@ -41,6 +41,7 @@ jobs:
           API_KEY_TYPE: ${{ github.event.client_payload.api_key_type || 'paid' }}
           INPUT_TYPE: ${{ github.event.client_payload.input_type || 'url' }}
           RECIPE_INPUT: ${{ github.event.client_payload.recipe_input || github.event.inputs.recipe_url }}
+          RECIPE_MODE: ${{ github.event.client_payload.recipe_mode || 'faithful' }}
           CUSTOM_TITLE: ${{ github.event.client_payload.custom_title }}
         run: python scripts/generate_recipe.py
 
