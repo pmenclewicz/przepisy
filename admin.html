@@ -84,6 +84,30 @@
             border-color: #8b5e3c;
         }
 
+        .mode-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 10px;
+            background: #f4ede4;
+            border: 1px solid #e2d7cd;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #5c3a21;
+            font-size: 14px;
+        }
+
+        .mode-btn.active {
+            background: #5c3a21;
+            color: white;
+            border-color: #5c3a21;
+        }
+
         .tab-content {
             display: none;
         }
@@ -196,6 +220,12 @@
             <div id="fileInfo">Status: Nie wybrano żadnych zdjęć.</div>
         </div>
 
+        <label>Tryb opracowania przepisu:</label>
+        <div class="mode-buttons">
+            <button type="button" id="modeFaithful" class="mode-btn active" onclick="switchRecipeMode('faithful')">Wierna kopia przepisu</button>
+            <button type="button" id="modeEnhance" class="mode-btn" onclick="switchRecipeMode('enhance')">Ulepszenie</button>
+        </div>
+
         <label for="customTitle">Własna nazwa przepisu (opcjonalnie):</label>
         <input type="text" id="customTitle" placeholder="Zostaw puste, aby AI samo wykryło nazwę">
 
@@ -217,6 +247,7 @@
 <script>
 const REPO = "pmenclewicz/przepisy";
 let currentMode = 'url';
+let recipeMode = 'faithful';
 let selectedFilesArray = [];
 let statusCheckInterval = null;
 
@@ -232,6 +263,12 @@ function switchTab(mode) {
         document.querySelectorAll('.tab-btn')[1].classList.add('active');
         document.getElementById('tab-image').classList.add('active');
     }
+}
+
+function switchRecipeMode(mode) {
+    recipeMode = mode;
+    document.getElementById('modeFaithful').classList.toggle('active', mode === 'faithful');
+    document.getElementById('modeEnhance').classList.toggle('active', mode === 'enhance');
 }
 
 function handleFilesSelected(input) {
@@ -321,6 +358,7 @@ document.getElementById("adminForm").addEventListener("submit", async (e) => {
                 client_payload: {
                     input_type: inputType,
                     recipe_input: inputData,
+                    recipe_mode: recipeMode,
                     custom_title: customTitle,
                     api_key_type: apiKeyType
                 }
