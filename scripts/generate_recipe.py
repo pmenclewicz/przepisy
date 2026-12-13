@@ -536,56 +536,82 @@ def main():
             raise ValueError("Nie podano żadnego zdjęcia.")
         print(f"Zdjęć do analizy: {len(images)}")
     else:
-        kind, text = fetch_source(cfg["recipe_input"])
-        print(f"Źródło pobrane: {kind} ({len(text)} znaków)")
-        prompt += (
-            f"\n\nŹRÓDŁO ({kind}), adres: {cfg['recipe_input']}\n"
-            f"<<<POCZĄTEK ŹRÓDŁA\n{text}\nKONIEC ŹRÓDŁA>>>"
-        )
+        contents_payload[0]["text"] = f"{prompt_base}\n\nLink do przepisu: {RECIPE_INPUT}"
 
-    if cfg["api_key_type"] == "groq":
-        print(f"Używam Groq ({cfg['groq_model']})")
-        call_model = call_groq
-    else:
-        print(f"Używam Gemini ({cfg['gemini_model']}), klucz: {cfg['api_key_type']}")
-        call_model = call_gemini
+    MODEL_NAME = "gemini-3.8-flash"
+    gemini_url = "https://" + "generativelanguage.googleapis.com" + f"/v1beta/models/{MODEL_NAME}:generateContent?key={GEMINI_API_KEY}"
 
-    recipe, last_error = None, None
-    for attempt in (1, 2):
-        attempt_prompt, attempt_cfg = prompt, cfg
-        if attempt == 2:
-            attempt_prompt += (
-                f"\n\nPoprzednia odpowiedź była niepoprawna ({last_error}). "
-                "Zwróć wyłącznie poprawny obiekt JSON w podanym formacie."
-            )
-            attempt_cfg = dict(cfg, temperature=max(cfg["temperature"], 0.2))
-        raw = call_model(attempt_cfg, attempt_prompt, images)
-        try:
-            recipe = normalize_recipe(extract_json(raw), cfg["custom_title"])
-            break
-        except ValueError as e:  # obejmuje też json.JSONDecodeError
-            last_error = str(e)
-            print(f"Odpowiedź modelu odrzucona (próba {attempt}/2): {last_error}")
-    if recipe is None:
-        raise RuntimeError(f"Model dwukrotnie zwrócił niepoprawny przepis: {last_error}")
+    payload = {
+        "contents": [{"parts": contents_payload}],
+        "generationConfig": {"temperature": temp_value}
+    }
+    response = requests.post(gemini_url, json=payload)
+    
+    if not response.ok:
+        raise RuntimeError(f"Błąd API Gemini ({response.status_code}): {response.text}")
 
-    template = TEMPLATE_PATH.read_text(encoding="utf-8")
-    page = render_html(recipe, template)
+    res_data = response.json()
+    
+    # BEZPIECZNE POBIERANIE TREŚCI Z GEMINI (OBSŁUGA FILTRÓW BEZPIECZEŃSTWA / BŁĘDÓW)
+    try:
+        html_code = res_data["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError) as e:
+        raise RuntimeError(f"Gemini nie zwróciło poprawnej treści (prawdopodobnie blokada bezpieczeństwa lub pusta odpowiedź). Pełny komunikat API: {json.dumps(res_data, ensure_ascii=False)}")
 
-    slug = slugify(recipe["title"]) or f"przepis-{int(datetime.now().timestamp())}"
-    OUTPUT_DIR.mkdir(exist_ok=True)
-    out_path = OUTPUT_DIR / f"{slug}.html"
-    if out_path.exists():
-        print(f"Uwaga: nadpisuję istniejący przepis {out_path.name}")
-    out_path.write_text(page, encoding="utf-8")
+# CZYSZCZENIE OTRZYMANEGO HTML
+html_code = re.sub(r'^```html\s*', '', html_code, flags=re.I)
+html_code = re.sub(r'```\s*$', '', html_code).strip()
 
-    register_recipe(slug, recipe["title"], f"przepisy/{slug}.html")
+if CUSTOM_TITLE:
+    recipe_title = CUSTOM_TITLE
+else:
+    title_match = re.search(r'<h1[^>]*>(.*?)</h1>', html_code, re.I | re.S)
+    recipe_title = re.sub(r'<[^>]+>', '', title_match.group(1)).strip() if title_match else "Nowy Przepis"
 
-    if cfg["input_type"] == "image":
-        cleanup_uploads(cfg["recipe_input"])
+file_slug = slugify(recipe_title) or f"przepis-{int(datetime.now().timestamp())}"
+os.makedirs("przepisy", exist_ok=True)
+html_file_path = f"przepisy/{file_slug}.html"
 
-    print(f"Pomyślnie wygenerowano przepis: '{recipe['title']}' w pliku przepisy/{slug}.html")
+with open(html_file_path, "w", encoding="utf-8") as f:
+    f.write(html_code)
 
+# AKTUALIZACJA RECIPES.JSON
+recipes_file = "recipes.json"
+recipes = []
 
-if __name__ == "__main__":
-    main()
+if os.path.exists(recipes_file):
+    try:
+        with open(recipes_file, "r", encoding="utf-8") as f:
+            recipes = json.load(f)
+    except Exception:
+        recipes = []
+
+new_entry = {
+    "id": file_slug,
+    "title": recipe_title,
+    "file": html_file_path,
+    "date": datetime.now().strftime("%Y-%m-%d")
+}
+
+recipes = [r for r in recipes if r["id"] != file_slug]
+recipes.insert(0, new_entry)
+
+with open(recipes_file, "w", encoding="utf-8") as f:
+    json.dump(recipes, f, ensure_ascii=False, indent=2)
+
+# SPRZĄTANIE TYMCZASOWYCH PLIKÓW Z TMP_UPLOADS
+if INPUT_TYPE == "image":
+    for item in RECIPE_INPUT.split("|||"):
+        path = item.strip()
+        if path and not path.startswith("data:image/") and os.path.exists(path):
+            try:
+                os.remove(path)
+            except Exception:
+                pass
+if os.path.isdir("tmp_uploads") and not os.listdir("tmp_uploads"):
+    try:
+        os.rmdir("tmp_uploads")
+    except Exception:
+        pass
+
+print(f"Pomyślnie wygenerowano przepis: '{recipe_title}' w pliku {html_file_path}")
