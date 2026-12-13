@@ -472,10 +472,24 @@ def render_instructions(groups, tips):
 
 
 def render_html(recipe, template):
+    source = recipe.get("source") or {}
+    source_url = _clean(source.get("url"))
+    if source_url:
+        source_html = (
+            '<p class="source-tag">Źródło: '
+            f'<a href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">'
+            f'{esc(source_url)}</a></p>'
+        )
+    elif source.get("label"):
+        source_html = f'<p class="source-tag">Źródło: {esc(source["label"])}</p>'
+    else:
+        source_html = ""
+
     values = {
         "TITLE": esc(recipe["title"]),
         "INFO": f'<p class="info-line">{esc(" · ".join(recipe["info"]))}</p>' if recipe["info"] else "",
         "INTRO": f'<p class="note-intro">{esc(recipe["intro"])}</p>' if recipe["intro"] else "",
+        "SOURCE": source_html,
         "INGREDIENTS": render_ingredients(recipe["ingredients"]),
         "INSTRUCTIONS": render_instructions(recipe["steps"], recipe["tips"]),
     }
@@ -510,15 +524,18 @@ def save_recipes(recipes):
     os.replace(tmp, RECIPES_JSON)
 
 
-def register_recipe(recipe_id, title, rel_path):
+def register_recipe(recipe_id, title, rel_path, source=None):
     recipes = load_recipes()
     recipes = [r for r in recipes if r.get("id") != recipe_id]
-    recipes.insert(0, {
+    entry = {
         "id": recipe_id,
         "title": title,
         "file": rel_path,
         "date": datetime.now().strftime("%Y-%m-%d"),
-    })
+    }
+    if source:
+        entry["source"] = source
+    recipes.insert(0, entry)
     save_recipes(recipes)
 
 
@@ -528,6 +545,7 @@ def main():
     cfg = read_config()
     prompt = build_prompt(cfg["mode"])
     images = []
+    source = {"label": "Zdjęcia przepisu", "url": ""}
 
     if cfg["input_type"] == "image":
         items = [i for i in cfg["recipe_input"].split("|||") if i.strip()]
@@ -536,82 +554,38 @@ def main():
             raise ValueError("Nie podano żadnego zdjęcia.")
         print(f"Zdjęć do analizy: {len(images)}")
     else:
-        contents_payload[0]["text"] = f"{prompt_base}\n\nLink do przepisu: {RECIPE_INPUT}"
+        source_kind, source_text = fetch_source(cfg["recipe_input"])
+        source = {"label": "", "url": cfg["recipe_input"]}
+        prompt = (
+            f"{prompt}\n\n"
+            f"Rodzaj materiału źródłowego: {source_kind}\n"
+            f"Link źródłowy: {cfg['recipe_input']}\n\n"
+            f"Materiał do przetworzenia:\n{source_text}"
+        )
 
-    MODEL_NAME = "gemini-3.8-flash"
-    gemini_url = "https://" + "generativelanguage.googleapis.com" + f"/v1beta/models/{MODEL_NAME}:generateContent?key={GEMINI_API_KEY}"
+    if cfg["api_key_type"] == "groq":
+        response_text = call_groq(cfg, prompt, images)
+    else:
+        response_text = call_gemini(cfg, prompt, images)
 
-    payload = {
-        "contents": [{"parts": contents_payload}],
-        "generationConfig": {"temperature": temp_value}
-    }
-    response = requests.post(gemini_url, json=payload)
-    
-    if not response.ok:
-        raise RuntimeError(f"Błąd API Gemini ({response.status_code}): {response.text}")
+    recipe = normalize_recipe(extract_json(response_text), cfg["custom_title"])
+    recipe["source"] = source
 
-    res_data = response.json()
-    
-    # BEZPIECZNE POBIERANIE TREŚCI Z GEMINI (OBSŁUGA FILTRÓW BEZPIECZEŃSTWA / BŁĘDÓW)
-    try:
-        html_code = res_data["candidates"][0]["content"]["parts"][0]["text"]
-    except (KeyError, IndexError) as e:
-        raise RuntimeError(f"Gemini nie zwróciło poprawnej treści (prawdopodobnie blokada bezpieczeństwa lub pusta odpowiedź). Pełny komunikat API: {json.dumps(res_data, ensure_ascii=False)}")
+    template = TEMPLATE_PATH.read_text(encoding="utf-8")
+    html_code = render_html(recipe, template)
 
-# CZYSZCZENIE OTRZYMANEGO HTML
-html_code = re.sub(r'^```html\s*', '', html_code, flags=re.I)
-html_code = re.sub(r'```\s*$', '', html_code).strip()
+    recipe_id = slugify(recipe["title"]) or f"przepis-{int(datetime.now().timestamp())}"
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    rel_path = f"przepisy/{recipe_id}.html"
+    output_path = ROOT / rel_path
+    output_path.write_text(html_code, encoding="utf-8")
 
-if CUSTOM_TITLE:
-    recipe_title = CUSTOM_TITLE
-else:
-    title_match = re.search(r'<h1[^>]*>(.*?)</h1>', html_code, re.I | re.S)
-    recipe_title = re.sub(r'<[^>]+>', '', title_match.group(1)).strip() if title_match else "Nowy Przepis"
+    register_recipe(recipe_id, recipe["title"], rel_path, recipe["source"])
+    if cfg["input_type"] == "image":
+        cleanup_uploads(cfg["recipe_input"])
 
-file_slug = slugify(recipe_title) or f"przepis-{int(datetime.now().timestamp())}"
-os.makedirs("przepisy", exist_ok=True)
-html_file_path = f"przepisy/{file_slug}.html"
+    print(f"Pomyślnie wygenerowano przepis: '{recipe['title']}' w pliku {rel_path}")
 
-with open(html_file_path, "w", encoding="utf-8") as f:
-    f.write(html_code)
 
-# AKTUALIZACJA RECIPES.JSON
-recipes_file = "recipes.json"
-recipes = []
-
-if os.path.exists(recipes_file):
-    try:
-        with open(recipes_file, "r", encoding="utf-8") as f:
-            recipes = json.load(f)
-    except Exception:
-        recipes = []
-
-new_entry = {
-    "id": file_slug,
-    "title": recipe_title,
-    "file": html_file_path,
-    "date": datetime.now().strftime("%Y-%m-%d")
-}
-
-recipes = [r for r in recipes if r["id"] != file_slug]
-recipes.insert(0, new_entry)
-
-with open(recipes_file, "w", encoding="utf-8") as f:
-    json.dump(recipes, f, ensure_ascii=False, indent=2)
-
-# SPRZĄTANIE TYMCZASOWYCH PLIKÓW Z TMP_UPLOADS
-if INPUT_TYPE == "image":
-    for item in RECIPE_INPUT.split("|||"):
-        path = item.strip()
-        if path and not path.startswith("data:image/") and os.path.exists(path):
-            try:
-                os.remove(path)
-            except Exception:
-                pass
-if os.path.isdir("tmp_uploads") and not os.listdir("tmp_uploads"):
-    try:
-        os.rmdir("tmp_uploads")
-    except Exception:
-        pass
-
-print(f"Pomyślnie wygenerowano przepis: '{recipe_title}' w pliku {html_file_path}")
+if __name__ == "__main__":
+    main()
