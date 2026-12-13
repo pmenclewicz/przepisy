@@ -19,11 +19,10 @@
 
     body {
       padding-top: 64px;
-      font-family: 'Georgia', 'Baskerville', 'Times New Roman', serif;
-      background-color: #fcfbf9;
-      color: #2c2724;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #2c241e;
+      background-color: #faf7f2;
       line-height: 1.45;
-      font-size: 13.5px;
     }
 
     .no-print {
@@ -37,7 +36,7 @@
     @media print {
       body {
         padding-top: 0;
-        background-color: #ffffff;
+        background-color: #fff;
       }
       .no-print {
         display: none !important;
@@ -46,145 +45,108 @@
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;
-        margin: 0 !important;
         max-width: 100% !important;
       }
     }
 
     .page-container {
-      max-width: 820px;
-      margin: 0 auto 30px auto;
+      max-width: 800px;
+      margin: 0 auto 20px auto;
       background: #ffffff;
       padding: 24px 28px;
-      border: 1px solid #e8e0d5;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+      border: 1px solid #dcd3c9;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .recipe-card {
+      border: 2px double #8b5e3c;
+      padding: 20px;
       position: relative;
     }
 
-    .header {
+    .recipe-header {
       text-align: center;
-      border-bottom: 2px solid #8b5e3c;
+      border-bottom: 1px solid #c9b09a;
       padding-bottom: 12px;
       margin-bottom: 16px;
     }
 
     h1 {
       font-size: 24px;
-      font-weight: 700;
-      color: #4a2e18;
+      font-weight: normal;
       letter-spacing: 0.5px;
+      color: #4a2e1b;
       margin-bottom: 6px;
-      text-transform: capitalize;
+      text-transform: uppercase;
     }
 
-    .meta-bar {
+    .recipe-meta {
+      font-size: 13px;
+      font-style: italic;
+      color: #6e5849;
       display: flex;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
-      font-size: 12px;
-      color: #6e5d53;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
     }
 
-    .meta-item strong {
-      color: #8b5e3c;
-    }
-
-    .content-grid {
+    .recipe-content {
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 22px;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 20px;
     }
 
-    @media (max-width: 680px) {
-      .content-grid {
+    @media (max-width: 650px) {
+      .recipe-content {
         grid-template-columns: 1fr;
         gap: 16px;
       }
     }
 
-    .ingredients-box {
-      background-color: #faf7f2;
-      border: 1px solid #ebdcd0;
-      border-radius: 4px;
-      padding: 14px 16px;
-    }
-
     h2 {
-      font-size: 15px;
-      color: #5c3a21;
+      font-size: 16px;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      border-bottom: 1px solid #dbc8ba;
-      padding-bottom: 5px;
+      letter-spacing: 0.5px;
+      color: #5c3a21;
+      border-bottom: 1px solid #decbbe;
+      padding-bottom: 4px;
       margin-bottom: 10px;
     }
 
-    ul.ingredients-list {
-      list-style-type: none;
+    .ingredients-section ul {
+      list-style-type: square;
+      padding-left: 18px;
+      font-size: 13.5px;
     }
 
-    ul.ingredients-list li {
-      padding: 5px 0;
-      border-bottom: 1px dashed #e6dcd3;
-      font-size: 13px;
+    .ingredients-section li {
+      margin-bottom: 6px;
       line-height: 1.35;
     }
 
-    ul.ingredients-list li:last-child {
-      border-bottom: none;
+    .instructions-section ol {
+      padding-left: 18px;
+      font-size: 13.5px;
     }
 
-    .instructions-box {
-      padding: 0 4px;
-    }
-
-    .instructions-list {
-      list-style: none;
-      counter-reset: step-counter;
-    }
-
-    .instructions-list li {
-      counter-increment: step-counter;
-      position: relative;
-      padding-left: 28px;
-      margin-bottom: 10px;
-      font-size: 13px;
-      line-height: 1.45;
+    .instructions-section li {
+      margin-bottom: 8px;
+      line-height: 1.4;
       text-align: justify;
     }
 
-    .instructions-list li:last-child {
+    .instructions-section li:last-child {
       margin-bottom: 0;
     }
 
-    .instructions-list li::before {
-      content: counter(step-counter);
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 19px;
-      height: 19px;
-      background-color: #8b5e3c;
-      color: #fff;
-      border-radius: 50%;
-      text-align: center;
-      line-height: 19px;
-      font-size: 11px;
-      font-weight: bold;
-      font-family: sans-serif;
-    }
-
-    .recipe-note {
+    .footer-note {
       margin-top: 14px;
-      padding-top: 8px;
-      border-top: 1px solid #ebdcd0;
+      padding-top: 10px;
+      border-top: 1px dashed #dcd3c9;
+      font-size: 12px;
       font-style: italic;
-      font-size: 11.5px;
-      color: #6e5d53;
-      line-height: 1.35;
+      color: #7a6555;
+      text-align: center;
     }
   </style>
 </head>
@@ -197,48 +159,48 @@
   </div>
 
   <div class="page-container">
-    <header class="header">
-      <h1>Jak zrobić ciasto na naleśniki</h1>
-      <div class="meta-bar">
-        <span class="meta-item">Czas przygotowania: <strong>10 min</strong></span>
-        <span class="meta-item">Czas smażenia: <strong>20 min</strong></span>
-        <span class="meta-item">Liczba porcji: <strong>ok. 10–12 naleśników</strong></span>
+    <div class="recipe-card">
+      <header class="recipe-header">
+        <h1>Jak zrobić ciasto na naleśniki</h1>
+        <div class="recipe-meta">
+          <span><strong>Czas przygotowania:</strong> 10 min</span>
+          <span><strong>Czas smażenia:</strong> 20 min</span>
+          <span><strong>Liczba porcji:</strong> ok. 8–10 naleśników</span>
+        </div>
+      </header>
+
+      <div class="recipe-content">
+        <section class="ingredients-section">
+          <h2>Składniki</h2>
+          <ul>
+            <li>1 szklanka mąki pszennej (np. tortowej) – ok. 160 g</li>
+            <li>1 szklanka mleka – 250 ml</li>
+            <li>3/4 szklanki wody (najlepiej gazowanej) – ok. 190 ml</li>
+            <li>2 średnie jajka (rozmiar M)</li>
+            <li>3 łyżki oleju roślinnego lub roztopionego masła – ok. 30 g</li>
+            <li>1 szczypta soli</li>
+          </ul>
+        </section>
+
+        <section class="instructions-section">
+          <h2>Przygotowanie</h2>
+          <ol>
+            <li>Do wysokiej miski lub naczynia wbij dwa jajka, wlej szklankę mleka, 3/4 szklanki wody gazowanej oraz dodaj szczyptę soli.</li>
+            <li>Wsyp przesianą mąkę pszenną. Całość miksuj na średnich obrotach miksera lub dokładnie wymieszaj kuchenną rózgą, aż powstanie jednolite, gładkie ciasto bez grudek.</li>
+            <li>Na sam koniec dodaj 3 łyżki oleju roślinnego (lub roztopionego masła) i wymieszaj krótko z ciastem.</li>
+            <li>Odstaw ciasto na około 15–20 minut, aby mąka napęczniała i gluten odpoczął. Po tym czasie ciasto uzyska właściwą konsystencję (powinno być płynne, swobodnie spływające z łyżki). Jeśli jest zbyt gęste, dolej odrobinę wody; jeśli zbyt rzadkie – dodaj łyżkę mąki.</li>
+            <li>Dobrze rozgrzej suchą patelnię (najlepiej specjalną do naleśników). Przed smażeniem pierwszego naleśnika możesz delikatnie posmarować patelnię odrobiną tłuszczu za pomocą pędzelka.</li>
+            <li>Wylewaj porcję ciasta za pomocą chochli na środek gorącej patelni, wykonując nią kolisty ruch tak, aby ciasto równomiernie rozprowadziło się po całym dnie cienką warstwą.</li>
+            <li>Smaż na średnim ogniu przez około 1–2 minuty, aż brzegi zaczną odchodzić od patelni, a spód ładnie się zarumieni. Obróć naleśnik na drugą stronę i smaż jeszcze przez około 30–60 sekund.</li>
+            <li>Usmażone naleśniki układaj jeden na drugim na talerzu – dzięki temu parując zachowają miękkość i elastyczność przy zwijaniu.</li>
+          </ol>
+        </section>
       </div>
-    </header>
 
-    <div class="content-grid">
-      <section class="ingredients-box">
-        <h2>Składniki</h2>
-        <ul class="ingredients-list">
-          <li><strong>1 szklanka mąki pszennej</strong> (ok. 160 g, typ 450, 500 lub 550)</li>
-          <li><strong>1 szklanka mleka</strong> (250 ml, lekko podgrzanego lub w temp. pokojowej)</li>
-          <li><strong>3/4 szklanki wody</strong> (ok. 190 ml, najlepiej mocno gazowanej)</li>
-          <li><strong>2 średnie jajka</strong> (rozmiar M lub L)</li>
-          <li><strong>3 łyżki oleju roślinnego</strong> lub roztopionego masła (ok. 30 g)</li>
-          <li><strong>1 mała szczypta soli</strong></li>
-        </ul>
-      </section>
-
-      <section class="instructions-box">
-        <h2>Przygotowanie krok po kroku</h2>
-        <ol class="instructions-list">
-          <li>Do wysokiego naczynia lub miski wbij 2 jajka. Wlej 1 szklankę mleka, 3/4 szklanki wody (najlepiej gazowanej, dzięki czemu ciasto jest lżejsze) oraz 3 łyżki oleju lub roztopionego, przestudzonego masła.</li>
-          <li>Wsyp 1 szklankę mąki pszennej oraz dodaj szczyptę soli.</li>
-          <li>Wszystkie składniki zmiksuj mikserem na średnich obrotach (lub dokładnie wymieszaj trzepaczką/rózgą kuchenną) na gładką, jednolitą masę bez grudek. Miksuj tylko do połączenia składników.</li>
-          <li>Odstaw miskę z ciastem na około 20–30 minut w temperaturze pokojowej. W tym czasie gluten zawarty w mące napęcznieje, dzięki czemu naleśniki będą bardziej elastyczne i nie będą pękać podczas smażenia oraz zwijania.</li>
-          <li>Sprawdź konsystencję ciasta – powinno swobodnie spływać z łyżki niczym rzadka śmietanka. Jeśli ciasto za mocno zgęstniało, dolej odrobinę wody; jeśli wydaje się zbyt rzadkie, dodaj łyżkę mąki i ponownie krótko wymieszaj.</li>
-          <li>Dobrze rozgrzej suchą patelnię (najlepiej dedykowaną do naleśników lub z grubym dnem). Przed pierwszym naleśnikiem możesz lekko przetrzeć patelnię ręcznikiem papierowym nasączonym kroplą oleju.</li>
-          <li>Wylewaj porcję ciasta (ok. 3/4 chochelki) na środek gorącej patelni, dynamicznie obracając nią pod kątem, aby ciasto równomiernie rozprowadziło się po całej powierzchni cienką warstwą.</li>
-          <li>Smaż na średniej mocy palnika przez około 1–1,5 minuty, aż brzegi zaczną samoistnie odstawać od patelni, a spód ładnie się zezłoci.</li>
-          <li>Podważ brzeg naleśnika łopatką, odwróć go na drugą stronę i dopiekaj jeszcze przez około 30–45 sekund.</li>
-          <li>Usmażone naleśniki zdejmuj na talerz i układaj jeden na drugim w stosik, co pozwala im zachować wilgoć i miękkość. Postępuj tak samo z resztą ciasta.</li>
-        </ol>
-      </section>
+      <div class="footer-note">
+        Podawaj z ulubionymi dodatkami na słodko (twaróg, dżem, owoce) lub w wersji wytrawnej.
+      </div>
     </div>
-
-    <footer class="recipe-note">
-      Wskazówka: Dodatek wody gazowanej napowietrza ciasto i sprawia, że placki są delikatne oraz puszyste. Dodanie tłuszczu bezpośrednio do ciasta eliminuje konieczność częstego natłuszczania patelni podczas smażenia kolejnych sztuk.
-    </footer>
   </div>
 
   <script>
