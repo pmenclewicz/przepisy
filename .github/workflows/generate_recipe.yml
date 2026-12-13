@@ -14,6 +14,9 @@ concurrency:
   group: recipe-generation-queue
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,18 +29,21 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests Pillow
+          pip install requests Pillow beautifulsoup4
 
       - name: Run Generator Script
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_DARMOWY: ${{ secrets.GEMINI_API_KEY_DARMOWY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          # Opcjonalnie: Settings -> Secrets and variables -> Actions -> Variables
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
           API_KEY_TYPE: ${{ github.event.client_payload.api_key_type || 'paid' }}
           INPUT_TYPE: ${{ github.event.client_payload.input_type || 'url' }}
           RECIPE_INPUT: ${{ github.event.client_payload.recipe_input || github.event.inputs.recipe_url }}
@@ -49,17 +55,15 @@ jobs:
         run: |
           git config --global user.name 'GitHub Action'
           git config --global user.email 'action@github.com'
-          
-          git pull --rebase origin main || true
-          
-          git add -A przepisy/ recipes.json
-          if [ -d tmp_uploads ]; then
-            git add -A tmp_uploads/
-          fi
-          git status
-          
-          git diff-index --quiet HEAD || git commit -m "Automatycznie dodano nowy przepis"
-          
+
+          git add -A -- przepisy recipes.json
+          # Ścieżka tmp_uploads musi być dodana także wtedy, gdy skrypt ją usunął,
+          # inaczej usunięte zdjęcia zostają w repozytorium na zawsze.
+          git add -A -- tmp_uploads 2>/dev/null || true
+          git status --short
+
+          git diff --cached --quiet || git commit -m "Automatycznie dodano nowy przepis"
+
           for i in {1..5}; do
             git pull --rebase origin main && git push origin main && break
             echo "Konflikt przy pushu, ponawiam synchronizację ($i/5)..."
