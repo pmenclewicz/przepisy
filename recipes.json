@@ -1,14 +1,18 @@
 [
   {
-    "id": "bardzo-puchate-cynamonki",
-    "title": "Bardzo puchate cynamonki",
-    "file": "przepisy/bardzo-puchate-cynamonki.html",
-    "date": "2026-12-13"
-  },
-  {
     "id": "nalesniki",
     "title": "Naleśniki",
     "file": "przepisy/nalesniki.html",
+    "date": "2026-12-13",
+    "source": {
+      "label": "",
+      "url": "https://aniagotuje.pl/przepis/jak-zrobic-ciasto-na-nalesniki"
+    }
+  },
+  {
+    "id": "bardzo-puchate-cynamonki",
+    "title": "Bardzo puchate cynamonki",
+    "file": "przepisy/bardzo-puchate-cynamonki.html",
     "date": "2026-12-13"
   },
   {
