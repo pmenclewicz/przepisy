@@ -1,5 +1,15 @@
 [
   {
+    "id": "chaczapuri-z-miesem",
+    "title": "Chaczapuri z mięsem",
+    "file": "przepisy/chaczapuri-z-miesem.html",
+    "date": "2026-12-14",
+    "source": {
+      "label": "",
+      "url": "https://kulinarnerzutywolne.blogspot.com/2015/11/chaczapuri-z-miesem.html?m=1"
+    }
+  },
+  {
     "id": "nalesniki",
     "title": "Naleśniki",
     "file": "przepisy/nalesniki.html",
@@ -67,12 +77,6 @@
     "id": "bulki-bez-formowania-siemie-lniane",
     "title": "Bułki bez formowania (Siemię Lniane)",
     "file": "przepisy/bulki-bez-formowania-siemie-lniane.html",
-    "date": "2026-11-22"
-  },
-  {
-    "id": "chaczapuri-z-miesem",
-    "title": "Chaczapuri z mięsem",
-    "file": "przepisy/chaczapuri-z-miesem.html",
     "date": "2026-11-22"
   },
   {

@@ -10,18 +10,22 @@
       size: A4 portrait;
       margin: 10mm;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
-      padding-top: 64px;
-      font-family: "Georgia", "Cambria", "Times New Roman", serif;
-      background-color: #faf7f2;
-      color: #2c2523;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #2b2b2b;
+      background-color: #faf8f5;
       line-height: 1.45;
+      padding: 64px 20px 20px;
     }
+
+    /* Pasek przycisków (Drukuj / Udostępnij / Powrót) */
     .no-print {
       display: inline-flex;
       align-items: center;
@@ -29,292 +33,282 @@
       white-space: nowrap;
       flex-wrap: nowrap;
     }
+
+    .toolbar {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      max-width: calc(100vw - 16px);
+      background: #fff;
+      padding: 7px 10px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .btn {
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+      font-family: inherit;
+    }
+
+    .btn-primary { background: #8b5e3c; color: #fff; }
+    .btn-dark { background: #5c3a21; color: #fff; }
+    .btn-light { background: #f4ede4; color: #8b5e3c; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
     @media print {
-      body {
-        padding-top: 0;
-        background-color: #fff;
-      }
       .no-print {
         display: none !important;
       }
-      .page-container {
+      body {
+        background-color: #fff;
+        padding: 0;
+      }
+      .recipe-card {
+        border: 1px solid #8b5e3c !important;
         box-shadow: none !important;
-        border: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
+        padding: 15px !important;
         max-width: 100% !important;
       }
     }
-    .page-container {
-      max-width: 800px;
-      margin: 0 auto 30px;
-      background: #ffffff;
-      padding: 32px 36px;
-      border: 1px solid #e2d7cb;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      position: relative;
-    }
+
     .recipe-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
       border: 2px solid #8b5e3c;
-      padding: 24px 28px;
-      position: relative;
+      padding: 24px;
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
     }
-    .recipe-card::after {
-      content: "";
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      right: 3px;
-      bottom: 3px;
-      border: 1px dashed #d1bba7;
-      pointer-events: none;
-    }
+
     header {
       text-align: center;
-      margin-bottom: 20px;
+      border-bottom: 2px double #8b5e3c;
       padding-bottom: 12px;
-      border-bottom: 1px solid #d9c8b4;
+      margin-bottom: 16px;
     }
-    .category {
-      font-size: 11px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #8b5e3c;
-      margin-bottom: 4px;
-      font-weight: bold;
-    }
+
     h1 {
       font-size: 26px;
-      font-weight: normal;
-      color: #3b2219;
-      letter-spacing: 0.5px;
-      margin: 4px 0 6px;
-    }
-    .meta-info {
-      font-style: italic;
-      font-size: 13px;
-      color: #6d5b52;
-    }
-    .content-grid {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 24px;
-      margin-top: 14px;
-    }
-    @media (max-width: 680px) {
-      .content-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-      .page-container {
-        padding: 16px;
-      }
-      .recipe-card {
-        padding: 16px 14px;
-      }
-      h1 {
-        font-size: 22px;
-      }
-    }
-    h2 {
-      font-size: 15px;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
       color: #5c3a21;
-      border-bottom: 1px solid #ecdacf;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .info-line {
+      font-size: 13px;
+      color: #8b5e3c;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .note-intro {
+      font-style: italic;
+      font-size: 13.5px;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .source-tag {
+      font-size: 12px;
+      color: #777;
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .source-tag a {
+      color: #8b5e3c;
+      text-decoration: underline;
+    }
+
+    .content-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .ingredients-col {
+      flex: 1 1 260px;
+      background: #fdfbf7;
+      padding: 14px;
+      border-radius: 4px;
+      border-left: 3px solid #8b5e3c;
+      min-width: 0;
+    }
+
+    .instructions-col {
+      flex: 2 1 340px;
+      min-width: 0;
+    }
+
+    h2 {
+      font-size: 17px;
+      color: #8b5e3c;
+      border-bottom: 1px solid #d4c2b2;
       padding-bottom: 4px;
       margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
-    .subheading {
-      font-size: 13px;
+
+    .sub-section {
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+
+    .sub-title {
       font-weight: bold;
-      color: #4a3429;
-      margin-top: 10px;
+      font-size: 14px;
+      color: #4a3424;
       margin-bottom: 4px;
     }
-    .ingredients-col ul {
-      list-style-type: none;
-      font-size: 13.5px;
-    }
-    .ingredients-col li {
-      padding: 3px 0;
-      border-bottom: 1px dotted #ede4db;
-    }
-    .ingredients-col li:last-child {
-      border-bottom: none;
-    }
-    .instructions-col ol {
+
+    ul {
+      list-style-type: disc;
       padding-left: 18px;
+      font-size: 13px;
+    }
+
+    li {
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    ol {
+      padding-left: 20px;
       font-size: 13.5px;
     }
-    .instructions-col li {
+
+    ol li {
       margin-bottom: 9px;
-      line-height: 1.45;
-      text-align: justify;
+      padding-left: 4px;
     }
-    .instructions-col li::marker {
-      font-weight: bold;
-      color: #8b5e3c;
-    }
-    .note-box {
+
+    .tip-box {
       margin-top: 14px;
-      background: #fbf8f4;
-      border-left: 3px solid #8b5e3c;
       padding: 8px 12px;
+      background: #f7f3ee;
+      border-left: 2px solid #8b5e3c;
       font-size: 12.5px;
-      color: #57453b;
+      color: #444;
       font-style: italic;
     }
   </style>
 </head>
 <body>
 
-  <div class="no-print" style="position: fixed; top: 8px; right: 8px; max-width: calc(100vw - 16px); background: #fff; padding: 7.2px 9.6px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 9999; font-size: 14.4px;">
-    <button onclick="window.print()" style="background: #8b5e3c; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">🖨️ Drukuj / PDF</button>
-    <button id="sharePdfBtn" onclick="shareRecipePdf()" style="background: #5c3a21; color: #fff; border: none; padding: 6px 9.6px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 13.2px; white-space: nowrap;">📤 Udostępnij</button>
-    <a href="../index.html" style="background: #f4ede4; color: #8b5e3c; text-decoration: none; padding: 6px 9.6px; border-radius: 4px; font-weight: bold; font-size: 13.2px; white-space: nowrap; display: inline-block;">← Powrót</a>
+  <div class="no-print toolbar">
+    <button class="btn btn-primary" onclick="window.print()">🖨️ Drukuj / PDF</button>
+    <button class="btn btn-dark" id="sharePdfBtn" onclick="shareRecipePdf()">📤 Udostępnij</button>
+    <a class="btn btn-light" href="../index.html">← Powrót</a>
   </div>
 
-  <div class="page-container">
-    <div class="recipe-card">
-      <header>
-        <div class="category">Kuchnia gruzińska • Zapiski domowe</div>
-        <h1>Chaczapuri z mięsem</h1>
-        <div class="meta-info">Gruzińskie kubdari – aromatyczne placki drożdżowe z pikantnym nadzieniem mięsnym</div>
-      </header>
+  <main class="recipe-card">
+    <header>
+      <h1>Chaczapuri z mięsem</h1>
+      
+      <p class="note-intro">Od czasu mojej wizyty w krakowskich Smakach Gruzji obiecałem sobie, że odtworzę to, co tam jadłem. A przynajmniej postaram się. Chaczapuri znajduje się w pierwszej 10 moich ulubionych dań i już wiem, że regularnie będzie pojawiać się na moim stole. Połączenie ciasta drożdżowego z mięsem, warzywami i kozim serem jest mega pyszne.</p>
+      <p class="source-tag">Źródło: <a href="https://kulinarnerzutywolne.blogspot.com/2015/11/chaczapuri-z-miesem.html?m=1" target="_blank" rel="noopener noreferrer">https://kulinarnerzutywolne.blogspot.com/2015/11/chaczapuri-z-miesem.html?m=1</a></p>
+    </header>
 
-      <div class="content-grid">
-        <section class="ingredients-col">
-          <h2>Składniki</h2>
-          
-          <div class="subheading">Ciasto drożdżowe:</div>
-          <ul>
-            <li>500 g mąki pszennej</li>
-            <li>250 ml ciepłej wody (lub mleka)</li>
-            <li>7 g drożdży suszonych (lub 20 g świeżych)</li>
-            <li>1 łyżeczka cukru</li>
-            <li>1 płaska łyżeczka soli</li>
-            <li>2–3 łyżki oleju roślinnego</li>
-          </ul>
-
-          <div class="subheading">Farsz mięsny:</div>
-          <ul>
-            <li>500 g mielonego mięsa (wołowina, wieprzowina lub mieszane)</li>
-            <li>1 duża lub 2 mniejsze cebule</li>
-            <li>2–3 ząbki czosnku</li>
-            <li>1 łyżeczka mielonej kolendry</li>
-            <li>½ łyżeczki kminu rzymskiego</li>
-            <li>szczypta ostrej papryki / chili</li>
-            <li>sól i świeżo mielony pieprz</li>
-            <li>posiekana świeża kolendra lub natka pietruszki</li>
-            <li>3–4 łyżki lodowatej wody</li>
-          </ul>
-
-          <div class="subheading">Do wykończenia:</div>
-          <ul>
-            <li>ok. 30–40 g masła (do posmarowania po upieczeniu)</li>
-          </ul>
-        </section>
-
-        <section class="instructions-col">
-          <h2>Sposób przygotowania</h2>
-          <ol>
-            <li><strong>Przygotowanie ciasta:</strong> W misce połącz drożdże z cukrem i połową ciepłej wody, odstawiając na parę minut. Przesiej mąkę z solą, wlej spienione drożdże, resztę płynu oraz olej. Wyrabiaj ciasto przez ok. 8–10 minut, aż stanie się gładkie i sprężyste. Przykryj ściereczką i odstaw w ciepłe miejsce na ok. 1 godzinę do podwojenia objętości.</li>
-            <li><strong>Przygotowanie farszu:</strong> Cebulę zetrzyj na tarce lub posiekaj w drobną kostkę, czosnek przeciśnij przez praskę. Do mięsa dodaj cebulę, czosnek, przyprawy, zieleninę oraz lodowatą wodę. Wyrabiaj dokładnie dłonią, aż masa wchłonie płyn i nabierze odpowiedniej kleistości.</li>
-            <li><strong>Formowanie placków:</strong> Wyrośnięte ciasto podziel na 3 równe części i uformuj z nich kule. Każdą rozwałkuj na okrągły placek o grubości ok. 7–8 mm. Na środek wyłóż solidną porcję mięsnego nadzienia.</li>
-            <li><strong>Zawijanie:</strong> Brzegi ciasta unieś ku górze, zbierz w sakiewkę i dokładnie zaciśnij na środku. Odwróć placek łączeniem do dołu i ostrożnie rozwałkuj lub rozgnieć dłońmi na płaski chlebek o grubości ok. 1,5 cm, dbając by ciasto się nie rozerwało. Na środku zrób małą dziurkę na uchodzenie pary.</li>
-            <li><strong>Pieczenie:</strong> Układaj na blasze wyłożonej papierem do pieczenia. Piecz w piekarniku rozgrzanym do 220°C (najlepiej grzanie góra-dół) przez około 15–18 minut, aż ciasto wyraźnie się zarumieni. <em>(Można też piec na suchej, dobrze rozgrzanej patelni pod przykryciem na umiarkowanym ogniu).</em></li>
-            <li><strong>Podanie:</strong> Wyjmij gorące chaczapuri z pieca i natychmiast obficie posmaruj wierzch kawałkiem zimnego masła, aby skórka zmiękła i zyskała połysk. Podawaj na ciepło.</li>
-          </ol>
-
-          <div class="note-box">
-            Wskazówka: Dodatek lodowatej wody do mięsa gwarantuje, że farsz pozostanie niezwykle soczysty po upieczeniu wewnątrz zwartego ciasta.
-          </div>
-        </section>
-      </div>
+    <div class="content-grid">
+      <section class="ingredients-col"><h2>Składniki</h2><div class="sub-section"><div class="sub-title">Składniki na ciasto:</div><ul><li>200g mąki pszennej</li><li>10g świeżych drożdży</li><li>1 łyżka oliwy</li><li>1/3 łyżeczka soli</li><li>2 łyżki jogurtu naturalnego</li><li>100ml ciepłej wody</li><li>szczypta cukru</li></ul></div><div class="sub-section"><div class="sub-title">Składniki na farsz:</div><ul><li>150g mięsa mielonego (baranina, wołowina, wieprzowina)</li><li>10g długo dojrzewającego koziego sera</li><li>1 zielona papryka</li><li>1 szalotka</li><li>1 ząbek czosnku</li><li>4 większe pieczarki</li><li>250ml pasty pomidorowej</li><li>łyżka świeżo siekanej kolendry</li><li>chlust czerwonego wytrawnego wina</li><li>oliwa</li><li>sól</li><li>pieprz</li><li>cukier</li></ul></div></section>
+      <section class="instructions-col"><h2>Przygotowanie krok po kroku</h2><ol><li>Przygotowanie zaczynamy od ciasta. Pokruszone drożdże rozpuszczamy w wodzie z cukrem. Następnie dodajemy oliwę i jogurt. Całość dokładnie wymieszaną dodajemy do przesianej wcześniej mąki z dodatkiem soli. Ciasto wyrabiamy ręcznie aż będzie sprężyste i jednolite. Odkładamy, przykrywamy ściereczką i pozostawiamy na około godzinkę do wyrośnięcia (kulka musi zwiększyć swoją objętość dwukrotnie).</li><li>W tym czasie przygotowujemy farsz. Na oliwie podsmażamy kolejno pokrojoną w drobną kostkę paprykę, szalotkę i czosnek. Dodajemy równie drobno pokrojone pieczarki. Dusimy 2-3 minuty.</li><li>Zdejmujemy z patelni, przecieramy ją ręcznikiem papierowym, dajemy łyżkę oliwy i wrzucamy mięso, które wcześniej doprawiamy solą i pieprzem. Gatunek mięsa pozostawiam do dowolnego wyboru. Mi najbardziej smakuje baranina lub wołowina, ale można użyć ostatecznie wieprzowiny (szynka).</li><li>Kiedy mięso będzie zarumienione dodajemy wcześniej podsmażone warzywa, całość zalewamy pastą pomidorową, dodajemy wino i drobno posiekaną kolendrę. Doprawiamy szczyptą soli, cukru i pieprzu. Dusimy ok. 10 minut, zdejmujemy pokrywkę tak aby większość płynu odparowała.</li><li>Wyrośnięte ciasto dzielimy na połowę. Każdą kulkę rozwałkowujemy na stolnicy (posypaną mąką), na bokach robimy zakładki i formujemy łódkę.</li><li>Ciasto przekładamy na blachę wyłożoną papierem do pieczenia, do środka kładziemy farsz, który posypujemy startym na grubych oczkach kozim serem.</li><li>Następnie blacha idzie do piekarnika rozgrzanego do 220 stopni. Wystarczy 15 minut.</li><li>Przed podaniem chaczapuri posypujemy świeżą kolendrą. Smacznego!</li></ol></section>
     </div>
-  </div>
+  </main>
 
   <script>
     async function shareRecipePdf() {
-        const btn = document.getElementById('sharePdfBtn');
-        const panels = document.querySelectorAll('.no-print');
-        const targetEl = document.querySelector('.page-container') || document.body;
-        const prevPaddingTop = document.body.style.paddingTop;
-        const prevMarginBottom = targetEl.style.marginBottom;
-        const titleText = (document.querySelector('h1')?.innerText || 'przepis').trim();
-        const safeName = titleText.toLowerCase().replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-').replace(/^-+|-+$/g, '') || 'przepis';
+      const btn = document.getElementById('sharePdfBtn');
+      const panels = document.querySelectorAll('.no-print');
+      const targetEl = document.querySelector('.recipe-card') || document.body;
+      const prevPaddingTop = document.body.style.paddingTop;
+      const prevMarginBottom = targetEl.style.marginBottom;
+      const titleText = (document.querySelector('h1')?.innerText || 'przepis').trim();
+      const safeName = titleText.toLowerCase()
+        .replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-')
+        .replace(/^-+|-+$/g, '') || 'przepis';
 
-        if (typeof html2pdf === 'undefined') {
-            alert('Nie udało się załadować generatora PDF.');
-            return;
+      if (typeof html2pdf === 'undefined') {
+        alert('Nie udało się załadować generatora PDF.');
+        return;
+      }
+
+      const prevLabel = btn ? btn.innerText : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = '⏳ PDF...';
+      }
+      panels.forEach(el => el.style.display = 'none');
+      document.body.style.paddingTop = '0px';
+      targetEl.style.marginBottom = '0px';
+
+      try {
+        const pdfBlob = await html2pdf().set({
+          margin: [8, 8, 8, 8],
+          filename: `${safeName}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 1.5, useCORS: true },
+          pagebreak: { mode: ['avoid-all'] },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(targetEl).outputPdf('blob');
+
+        const pdfFile = new File([pdfBlob], `${safeName}.pdf`, { type: 'application/pdf' });
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({ title: titleText, files: [pdfFile] });
+        } else {
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${safeName}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
-
-        const prevLabel = btn ? btn.innerText : '';
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          console.error('Błąd udostępniania PDF:', err);
+          alert('Błąd PDF: ' + (err && err.message ? err.message : err));
+        }
+      } finally {
+        targetEl.style.marginBottom = prevMarginBottom;
+        document.body.style.paddingTop = prevPaddingTop;
+        panels.forEach(el => el.style.display = '');
         if (btn) {
-            btn.disabled = true;
-            btn.innerText = '⏳ PDF...';
+          btn.disabled = false;
+          btn.innerText = prevLabel || '📤 Udostępnij';
         }
-        panels.forEach(el => el.style.display = 'none');
-        document.body.style.paddingTop = '0px';
-        targetEl.style.marginBottom = '0px';
-
-        try {
-            const pdfBlob = await html2pdf().set({
-                margin: [8, 8, 8, 8],
-                filename: `${safeName}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 1.5, useCORS: true },
-                pagebreak: { mode: ['avoid-all'] },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            }).from(targetEl).outputPdf('blob');
-
-            const pdfFile = new File([pdfBlob], `${safeName}.pdf`, { type: 'application/pdf' });
-
-            if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-                await navigator.share({
-                    title: titleText,
-                    files: [pdfFile]
-                });
-            } else {
-                const url = URL.createObjectURL(pdfBlob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `${safeName}.pdf`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 1000);
-            }
-        } catch (err) {
-            if (err && err.name !== 'AbortError') {
-                console.error('Błąd udostępniania PDF:', err);
-                alert('Błąd PDF: ' + (err && err.message ? err.message : err));
-            }
-        } finally {
-            targetEl.style.marginBottom = prevMarginBottom;
-            document.body.style.paddingTop = prevPaddingTop;
-            panels.forEach(el => el.style.display = '');
-            if (btn) {
-                btn.disabled = false;
-                btn.innerText = prevLabel || '📤 Udostępnij';
-            }
-        }
+      }
     }
 
     async function preventScreenSleep() {
-        if ('wakeLock' in navigator) {
-            try {
-                let wakeLock = await navigator.wakeLock.request('screen');
-                document.addEventListener('visibilitychange', async () => {
-                    if (wakeLock !== null && document.visibilityState === 'visible') {
-                        wakeLock = await navigator.wakeLock.request('screen');
-                    }
-                });
-            } catch (err) {
-                console.log(`Błąd Wake Lock: ${err.name}, ${err.message}`);
+      if ('wakeLock' in navigator) {
+        try {
+          let wakeLock = await navigator.wakeLock.request('screen');
+          document.addEventListener('visibilitychange', async () => {
+            if (wakeLock !== null && document.visibilityState === 'visible') {
+              wakeLock = await navigator.wakeLock.request('screen');
             }
+          });
+        } catch (err) {
+          console.log(`Błąd Wake Lock: ${err.name}, ${err.message}`);
         }
+      }
     }
     preventScreenSleep();
   </script>
