@@ -1,5 +1,15 @@
 [
   {
+    "id": "ciasto-bananowe",
+    "title": "Ciasto bananowe",
+    "file": "przepisy/ciasto-bananowe.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "ciasto-z-owocem",
     "title": "Ciasto z owocem.",
     "file": "przepisy/ciasto-z-owocem.html",
