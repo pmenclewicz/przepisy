@@ -1,5 +1,15 @@
 [
   {
+    "id": "ciasto-z-owocem",
+    "title": "Ciasto z owocem.",
+    "file": "przepisy/ciasto-z-owocem.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "babeczki-czekoladowe-muffinki",
     "title": "Babeczki czekoladowe - muffinki",
     "file": "przepisy/babeczki-czekoladowe-muffinki.html",
