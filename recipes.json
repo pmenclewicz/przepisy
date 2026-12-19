@@ -1,5 +1,15 @@
 [
   {
+    "id": "ciastka-brownie",
+    "title": "Ciastka brownie",
+    "file": "przepisy/ciastka-brownie.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "ciasteczka-owsiane-z-malinami-2",
     "title": "Ciasteczka owsiane z malinami",
     "file": "przepisy/ciasteczka-owsiane-z-malinami-2.html",
