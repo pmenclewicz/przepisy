@@ -1,5 +1,15 @@
 [
   {
+    "id": "ciasto-cukiniowe",
+    "title": "Ciasto cukiniowe",
+    "file": "przepisy/ciasto-cukiniowe.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "ciastka-3-czekolady",
     "title": "Ciastka 3 czekolady",
     "file": "przepisy/ciastka-3-czekolady.html",
