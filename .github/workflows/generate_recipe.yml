@@ -10,9 +10,9 @@ on:
         required: false
         type: string
 
-concurrency:
-  group: recipe-generation-queue
-  cancel-in-progress: false
+# Brak blokady concurrency celowo: GitHub trzyma tylko JEDEN oczekujący run
+# w grupie, a nowsze anulują starsze, więc przepisy z szybko wysłanych zleceń
+# znikały. Równoległe runy synchronizujemy dopiero na etapie push-a.
 
 permissions:
   contents: write
@@ -57,15 +57,61 @@ jobs:
           git config --global user.email 'action@github.com'
 
           git add -A -- przepisy recipes.json
-          # Ścieżka tmp_uploads musi być dodana także wtedy, gdy skrypt ją usunął,
-          # inaczej usunięte zdjęcia zostają w repozytorium na zawsze.
+          # tmp_uploads też musi trafić do commita, gdy skrypt usunął zdjęcia
           git add -A -- tmp_uploads 2>/dev/null || true
-          git status --short
 
-          git diff --cached --quiet || git commit -m "Automatycznie dodano nowy przepis"
+          if git diff --cached --quiet; then
+            echo "Brak zmian do zapisania."
+            exit 0
+          fi
+          git commit -m "Automatycznie dodano nowy przepis"
 
-          for i in {1..5}; do
-            git pull --rebase origin main && git push origin main && break
-            echo "Konflikt przy pushu, ponawiam synchronizację ($i/5)..."
-            sleep 3
+          for i in 1 2 3 4 5; do
+            if ! git pull --rebase origin main; then
+              CONFLICTS=$(git diff --name-only --diff-filter=U)
+              echo "Konflikty przy rebase:"
+              echo "$CONFLICTS"
+
+              if [ "$CONFLICTS" = "recipes.json" ]; then
+                # Obie strony dopisały wpisy do recipes.json: scalamy po id.
+                # Nowe wpisy z naszego commita idą na górę, reszta zostaje.
+                python3 - <<'PYEOF'
+          import json, subprocess
+
+          def load(ref):
+              raw = subprocess.check_output(["git", "show", f"{ref}:recipes.json"])
+              return json.loads(raw)
+
+          mine = load("REBASE_HEAD")   # nasz commit
+          upstream = load("origin/main")
+          up_ids = {r.get("id") for r in upstream}
+          new_entries = [r for r in mine if r.get("id") not in up_ids]
+          merged = new_entries + upstream
+
+          with open("recipes.json", "w", encoding="utf-8") as f:
+              json.dump(merged, f, ensure_ascii=False, indent=2)
+          print(f"Scalono recipes.json: dodano {len(new_entries)} wpis(ów).")
+          PYEOF
+                git add recipes.json
+                if ! GIT_EDITOR=true git rebase --continue; then
+                  git rebase --abort
+                  echo "::error::Nie udało się dokończyć rebase."
+                  exit 1
+                fi
+              else
+                git rebase --abort
+                echo "::error::Konflikt w plikach innych niż recipes.json, przerywam."
+                exit 1
+              fi
+            fi
+
+            if git push origin HEAD:main; then
+              echo "Push zakończony sukcesem."
+              exit 0
+            fi
+            echo "Push odrzucony, ponawiam synchronizację ($i/5)..."
+            sleep $((i * 3))
           done
+
+          echo "::error::Nie udało się wypchnąć zmian po 5 próbach."
+          exit 1
