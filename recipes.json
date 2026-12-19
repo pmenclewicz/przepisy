@@ -1,5 +1,15 @@
 [
   {
+    "id": "domowe-krowki",
+    "title": "Domowe krówki",
+    "file": "przepisy/domowe-krowki.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "ekstrakt-waniliowy",
     "title": "Ekstrakt waniliowy",
     "file": "przepisy/ekstrakt-waniliowy.html",
