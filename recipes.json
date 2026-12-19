@@ -1,5 +1,15 @@
 [
   {
+    "id": "brownie",
+    "title": "Brownie",
+    "file": "przepisy/brownie.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "wafle-o-smaku-irysowym",
     "title": "Wafle o smaku irysowym",
     "file": "przepisy/wafle-o-smaku-irysowym.html",
