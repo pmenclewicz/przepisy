@@ -1,5 +1,15 @@
 [
   {
+    "id": "fasolka-szparagowa",
+    "title": "Fasolka szparagowa",
+    "file": "przepisy/fasolka-szparagowa.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "pomidorki-koktajlowe-z-ziolami-w-zalewie-z-octu-winngo",
     "title": "POMIDORKI KOKTAJLOWE Z ZIOŁAMI W ZALEWIE Z OCTU WINNGO!",
     "file": "przepisy/pomidorki-koktajlowe-z-ziolami-w-zalewie-z-octu-winngo.html",
