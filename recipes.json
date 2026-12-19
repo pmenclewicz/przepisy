@@ -1,5 +1,15 @@
 [
   {
+    "id": "wafle-o-smaku-irysowym",
+    "title": "Wafle o smaku irysowym",
+    "file": "przepisy/wafle-o-smaku-irysowym.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "kokosanki",
     "title": "Kokosanki",
     "file": "przepisy/kokosanki.html",
