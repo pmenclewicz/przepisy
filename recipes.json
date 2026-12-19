@@ -1,5 +1,15 @@
 [
   {
+    "id": "ekstrakt-waniliowy",
+    "title": "Ekstrakt waniliowy",
+    "file": "przepisy/ekstrakt-waniliowy.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "beza-idealna",
     "title": "Beza idealna",
     "file": "przepisy/beza-idealna.html",
