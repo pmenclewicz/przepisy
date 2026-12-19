@@ -1,5 +1,15 @@
 [
   {
+    "id": "sernik-z-jagodami",
+    "title": "Sernik z jagodami",
+    "file": "przepisy/sernik-z-jagodami.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "amerykanskie-ciastka-z-czekolada",
     "title": "Amerykańskie ciastka z czekoladą",
     "file": "przepisy/amerykanskie-ciastka-z-czekolada.html",
