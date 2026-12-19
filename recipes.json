@@ -1,5 +1,15 @@
 [
   {
+    "id": "chleb-bialy-pyszny",
+    "title": "Chleb biały pyszny",
+    "file": "przepisy/chleb-bialy-pyszny.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "chaczapuri-z-miesem",
     "title": "Chaczapuri z mięsem",
     "file": "przepisy/chaczapuri-z-miesem.html",
