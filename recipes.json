@@ -1,5 +1,15 @@
 [
   {
+    "id": "ajwar",
+    "title": "Ajwar",
+    "file": "przepisy/ajwar.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "gruszki-z-zurawina-w-syropie-korzennym",
     "title": "Gruszki z żurawiną w syropie korzennym",
     "file": "przepisy/gruszki-z-zurawina-w-syropie-korzennym.html",
