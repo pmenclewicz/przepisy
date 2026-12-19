@@ -1,5 +1,15 @@
 [
   {
+    "id": "piernik-da",
+    "title": "Piernik da",
+    "file": "przepisy/piernik-da.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "placek-widelcem-mieszany",
     "title": "Placek - widelcem mieszany",
     "file": "przepisy/placek-widelcem-mieszany.html",
