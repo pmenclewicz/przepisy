@@ -1,5 +1,15 @@
 [
   {
+    "id": "beza-idealna",
+    "title": "Beza idealna",
+    "file": "przepisy/beza-idealna.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "dyniowe-ciasteczka-owsiane",
     "title": "Dyniowe ciasteczka owsiane",
     "file": "przepisy/dyniowe-ciasteczka-owsiane.html",
