@@ -576,6 +576,14 @@ def main():
 
     recipe_id = slugify(recipe["title"]) or f"przepis-{int(datetime.now().timestamp())}"
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Ten sam tytuł nie może nadpisać istniejącego przepisu.
+    base_id = recipe_id
+    n = 2
+    while (OUTPUT_DIR / f"{recipe_id}.html").exists():
+        recipe_id = f"{base_id}-{n}"
+        n += 1
+
     rel_path = f"przepisy/{recipe_id}.html"
     output_path = ROOT / rel_path
     output_path.write_text(html_code, encoding="utf-8")
