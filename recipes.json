@@ -1,5 +1,15 @@
 [
   {
+    "id": "ciastka-3-czekolady",
+    "title": "Ciastka 3 czekolady",
+    "file": "przepisy/ciastka-3-czekolady.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "cytrynowiec",
     "title": "CYTRYNOWIEC",
     "file": "przepisy/cytrynowiec.html",
