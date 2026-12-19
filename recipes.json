@@ -1,5 +1,15 @@
 [
   {
+    "id": "aromatyczne-buraczki",
+    "title": "Aromatyczne buraczki",
+    "file": "przepisy/aromatyczne-buraczki.html",
+    "date": "2026-12-19",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "pierniki-staropolski-moje-wypieki",
     "title": "Pierniki staropolski. Moje wypieki",
     "file": "przepisy/pierniki-staropolski-moje-wypieki.html",
