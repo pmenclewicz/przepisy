@@ -1,5 +1,15 @@
 [
   {
+    "id": "gwiazda-makowa",
+    "title": "Gwiazda makowa",
+    "file": "przepisy/gwiazda-makowa.html",
+    "date": "2026-12-23",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "konfitura-jablkowo-paprykowa-z-chilli",
     "title": "Konfitura jabłkowo-paprykowa z chilli",
     "file": "przepisy/konfitura-jablkowo-paprykowa-z-chilli.html",
