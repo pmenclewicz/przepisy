@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitki wieprzowe</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      color: #2b2b2b;
+      background-color: #faf8f5;
+      line-height: 1.45;
+      padding: 64px 20px 20px;
+    }
+
+    /* Pasek przycisków (Drukuj / Udostępnij / Powrót) */
+    .no-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-wrap: nowrap;
+    }
+
+    .toolbar {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      max-width: calc(100vw - 16px);
+      background: #fff;
+      padding: 7px 10px;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .btn {
+      border: none;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+      font-family: inherit;
+    }
+
+    .btn-primary { background: #8b5e3c; color: #fff; }
+    .btn-dark { background: #5c3a21; color: #fff; }
+    .btn-light { background: #f4ede4; color: #8b5e3c; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #fff;
+        padding: 0;
+      }
+      .recipe-card {
+        border: 1px solid #8b5e3c !important;
+        box-shadow: none !important;
+        padding: 15px !important;
+        max-width: 100% !important;
+      }
+    }
+
+    .recipe-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid #8b5e3c;
+      padding: 24px;
+      border-radius: 4px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 2px double #8b5e3c;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 26px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #5c3a21;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .info-line {
+      font-size: 13px;
+      color: #8b5e3c;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .note-intro {
+      font-style: italic;
+      font-size: 13.5px;
+      color: #555;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .source-tag {
+      font-size: 12px;
+      color: #777;
+      margin-top: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .source-tag a {
+      color: #8b5e3c;
+      text-decoration: underline;
+    }
+
+    .content-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .ingredients-col {
+      flex: 1 1 260px;
+      background: #fdfbf7;
+      padding: 14px;
+      border-radius: 4px;
+      border-left: 3px solid #8b5e3c;
+      min-width: 0;
+    }
+
+    .instructions-col {
+      flex: 2 1 340px;
+      min-width: 0;
+    }
+
+    h2 {
+      font-size: 17px;
+      color: #8b5e3c;
+      border-bottom: 1px solid #d4c2b2;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .sub-section {
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+
+    .sub-title {
+      font-weight: bold;
+      font-size: 14px;
+      color: #4a3424;
+      margin-bottom: 4px;
+    }
+
+    ul {
+      list-style-type: disc;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+
+    li {
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    ol {
+      padding-left: 20px;
+      font-size: 13.5px;
+    }
+
+    ol li {
+      margin-bottom: 9px;
+      padding-left: 4px;
+    }
+
+    .tip-box {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: #f7f3ee;
+      border-left: 2px solid #8b5e3c;
+      font-size: 12.5px;
+      color: #444;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print toolbar">
+    <button class="btn btn-primary" onclick="window.print()">🖨️ Drukuj / PDF</button>
+    <button class="btn btn-dark" id="sharePdfBtn" onclick="shareRecipePdf()">📤 Udostępnij</button>
+    <a class="btn btn-light" href="../index.html">← Powrót</a>
+  </div>
+
+  <main class="recipe-card">
+    <header>
+      <h1>Bitki wieprzowe</h1>
+      <p class="info-line">Czas przygotowania: 1 godzina · Czas duszenia łącznie: 1 godzina 20 minut · Liczba porcji: 1150 g dania · W 100 g dania: 182 kcal · Dieta: niskocukrowa, niskowęglowodanowa, wysokobiałkowa</p>
+      <p class="note-intro">Przepyszne bitki wieprzowe w sosie własnym to wspaniały pomysł na obiad z dodatkiem klusek śląskich lub też kopytek. To przepis dla prawdziwych miłośników polskiej kuchni.</p>
+      <p class="source-tag">Źródło: <a href="https://aniagotuje.pl/przepis/bitki-wieprzowe" target="_blank" rel="noopener noreferrer">https://aniagotuje.pl/przepis/bitki-wieprzowe</a></p>
+    </header>
+
+    <div class="content-grid">
+      <section class="ingredients-col"><h2>Składniki</h2><div class="sub-section"><ul><li>800 g karku lub łopatki wieprzowej - około 7-8 kotletów</li><li>2 łyżki smalcu lub oleju do smażenia - minimum 30 g</li><li>1 spora cebula - około 250 g</li><li>4 ząbki czosnku - około 20 g</li><li>około 1,5 szklanki wody - około 380 ml</li><li>2 płaskie łyżki mąki pszennej - 20 g</li><li>przyprawy i zioła: 3 listki laurowe, 3 ziarna ziela angielskiego; po płaskiej łyżeczce soli, majeranku i słodkiej papryki; 1/3 łyżeczki pieprzu</li></ul></div></section>
+      <section class="instructions-col"><h2>Przygotowanie krok po kroku</h2><ol><li>Potrzebujesz około 800 gramów mięsa w jednym kawałku. Karczek pokrój w plastry grubości około 1 - 1,5 cm ( w poprzek włókien). Każdy plaster mięsa można rozbić dodatkowo tłuczkiem. Tym razem sięgnęłam po karkówkę, ale po pokrojeniu nie rozbijałam już mięsa. Wyszło mi siedem kotletów.</li><li>Patelnię o średnicy minimum 26 cm dobrze nagrzej. Na patelnię dodaj dwie łyżki smalcu gęsiego lub ewentualnie wieprzowego. W ostateczności użyj oleju do smażenia. Na nagrzany olej kładź plastry mięsa. Najpierw jeden plaster. Odczekaj chwilę i kładź kolejny. Jeśli położysz całe mięso na raz, to kotlety zamiast się smażyć, zaczną się gotować. Plastry mięsa smaż na rumiano z obu stron po około dwie minuty (lub krócej). Jeśli mięso za szybko się rumieni, to zmniejsz moc palnika. Jeśli nie rumieni się wcale, to oczywiście zwiększ moc palnika.</li><li>Gotowe plastry mięsa przekładaj przy pomocy szczypiec do osobnego garnka (na razie nie umieszczaj garnka na palniku). Usmaż tak wszystkie kotlety wieprzowe. Smaż je na tej samej patelni, na tym samym tłuszczu.</li><li>Na patelni powinno zostać trochę tłuszczu i sosu z mięsa. Nie wylewaj go. Na patelni po mięsie podsmaż cebulę i czosnek. Cebulę obierz i pokrój drobniej tak jak Ci wygodnie (cebula w trakcie duszenia i tak prawie się rozpadnie). Jeśli lubisz cebulę w sosie, to śmiało możesz też wkroić jej trochę więcej. Ząbki czosnku obierz i pokrój w plasterki. Cebulę podsmażaj razem, na tłuszczu i sosie po mięsie. Ustaw trochę niższą niż średnia moc palnika. Po 10 minutach dodaj czosnek, a po kolejnych trzech minutach czosnek i cebula powinny być już wystarczająco rumiane. Od czasu do czasu zamieszaj całość przy pomocy drewnianej łyżki.</li><li>Całą zawartość patelni przełóż do garnka z podsmażonymi kotletami wieprzowymi. Na patelnię wlej pełną szklankę wody. Zagotuj wodę na patelni i przelej do garnka (w ten sposób zbierzesz z patelni resztki sosu). W garnku umieść też trzy listki laurowe, trzy ziarna ziela angielskiego, po płaskiej łyżeczce soli, majeranku i słodkiej papryki i 1/3 łyżeczki pieprzu.</li><li>Całość zamieszaj. Garnek przykryj przykrywką i zagotuj jego zawartość. Po zagotowaniu zmniejsz moc palnika do takiej, by mięso w sosie tylko lekko mrugało.</li><li>W ten sposób duś bitki wieprzowe w sosie przez godzinę (schab lub szynka) lub dłużej (karczek lub łopatka). Po godzinie sprawdź, czy mięso jest już wystarczająco miękkie i kruche. To jak szybko wieprzowina zmięknie zależy głównie od tego, jakiego rodzaju mięso było użyte oraz od tego, czy kotlety były mocno rozbite i ciemnie, czy też nieco grubsze. Bitki wieprzowe można zatem dusić od 60 do nawet 90 minut. Moje bitki potrzebowały łącznie około 80 minut duszenia w sosie. Sprawdź smak sosu i zdecyduj, czy jest już odpowiedni (możesz bowiem dodać jeszcze trochę soli, pieprzu lub może szczyptę chili).</li><li>Zagęszczanie sosu: Dwie płaskie łyżki mąki pszennej (ewentualnie skrobi ziemniaczanej lub kukurydzianej) rozprowadź w 130 ml letniej wody (około pół szklanki), a następnie wlej do garnka z bitkami i sosem. Od razu zamieszaj całość i gotuj jeszcze około dwóch minut, aż sos lekko zgęstnieje i zrobi się szklisty.</li></ol><div class="tip-box">Szklanka ma pojemność 250 ml.</div><div class="tip-box">Z podanej ilości składników otrzymasz około 1150 gramów bitek wieprzowych razem z sosem. Będą to cztery duże lub sześć mniejszych porcji.</div><div class="tip-box">Aby bitki wieprzowe wyszły pyszne, najważniejsze jest samo mięso. Kupuj tylko mięso ze sprawdzonego źródła. Nie polecam wieprzowiny sprzedawanej na tackach z marketu. Na bitki wieprzowe najlepsze będzie mięso od karku oraz chudsza łopatka. Pyszne bitki wychodzą też ze schabu oraz z szynki.</div><div class="tip-box">Jeśli bitki wieprzowe szykujesz ze schabu lub z szynki, to prawdopodobnie zajdzie potrzeba, by wlać na patelnię odrobinę więcej tłuszczu do podsmażenia plastrów mięsa.</div><div class="tip-box">Cebulę możesz zastąpić dużym porem pokrojonym w cienkie półplasterki.</div><div class="tip-box">Zamiast soli możesz dodać trzy łyżki ciemnego sosu sojowego lub też sosu sojowo grzybowego. Razem z wodą i przyprawami możesz też dołożyć kilka suszonych grzybów lub też łyżkę grzybów w proszku.</div><div class="tip-box">Po godzinie duszenia możesz dołożyć do garnka kilka suszonych śliwek, gałązkę rozmarynu lub też dwie łyżki koncentratu pomidorowego. Jeśli sos wyszedł za gesty, to zawsze możesz wlać odrobinę wody, czy też bulionu warzywnego.</div><div class="tip-box">Bitki wieprzowe najbardziej smakują nam z kluskami śląskimi, kopytkami, tłuczonymi ziemniakami lub też z kaszą gryczaną lub kaszą pęczak. Do tego sałatka z buraczków lub kapusty kiszonej. Ogórki kiszone oraz buraczki zasmażane też będą świetne. Tak samo, jak np. surówka z kapusty pekińskiej lub susówka Colesław. Do przybrania: natka pietruszki, koperek, szczypiorek lub świeża kolendra.</div></section>
+    </div>
+  </main>
+
+  <script>
+    async function shareRecipePdf() {
+      const btn = document.getElementById('sharePdfBtn');
+      const panels = document.querySelectorAll('.no-print');
+      const targetEl = document.querySelector('.recipe-card') || document.body;
+      const prevPaddingTop = document.body.style.paddingTop;
+      const prevMarginBottom = targetEl.style.marginBottom;
+      const titleText = (document.querySelector('h1')?.innerText || 'przepis').trim();
+      const safeName = titleText.toLowerCase()
+        .replace(/[^a-z0-9ąćęłńóśźż]+/gi, '-')
+        .replace(/^-+|-+$/g, '') || 'przepis';
+
+      if (typeof html2pdf === 'undefined') {
+        alert('Nie udało się załadować generatora PDF.');
+        return;
+      }
+
+      const prevLabel = btn ? btn.innerText : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = '⏳ PDF...';
+      }
+      panels.forEach(el => el.style.display = 'none');
+      document.body.style.paddingTop = '0px';
+      targetEl.style.marginBottom = '0px';
+
+      try {
+        const pdfBlob = await html2pdf().set({
+          margin: [8, 8, 8, 8],
+          filename: `${safeName}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 1.5, useCORS: true },
+          pagebreak: { mode: ['avoid-all'] },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(targetEl).outputPdf('blob');
+
+        const pdfFile = new File([pdfBlob], `${safeName}.pdf`, { type: 'application/pdf' });
+
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({ title: titleText, files: [pdfFile] });
+        } else {
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${safeName}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          console.error('Błąd udostępniania PDF:', err);
+          alert('Błąd PDF: ' + (err && err.message ? err.message : err));
+        }
+      } finally {
+        targetEl.style.marginBottom = prevMarginBottom;
+        document.body.style.paddingTop = prevPaddingTop;
+        panels.forEach(el => el.style.display = '');
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = prevLabel || '📤 Udostępnij';
+        }
+      }
+    }
+
+    async function preventScreenSleep() {
+      if ('wakeLock' in navigator) {
+        try {
+          let wakeLock = await navigator.wakeLock.request('screen');
+          document.addEventListener('visibilitychange', async () => {
+            if (wakeLock !== null && document.visibilityState === 'visible') {
+              wakeLock = await navigator.wakeLock.request('screen');
+            }
+          });
+        } catch (err) {
+          console.log(`Błąd Wake Lock: ${err.name}, ${err.message}`);
+        }
+      }
+    }
+    preventScreenSleep();
+  </script>
+</body>
+</html>

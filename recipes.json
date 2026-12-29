@@ -1,5 +1,15 @@
 [
   {
+    "id": "bitki-wieprzowe",
+    "title": "Bitki wieprzowe",
+    "file": "przepisy/bitki-wieprzowe.html",
+    "date": "2026-12-29",
+    "source": {
+      "label": "",
+      "url": "https://aniagotuje.pl/przepis/bitki-wieprzowe"
+    }
+  },
+  {
     "id": "gwiazda-makowa",
     "title": "Gwiazda makowa",
     "file": "przepisy/gwiazda-makowa.html",
