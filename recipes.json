@@ -1,5 +1,15 @@
 [
   {
+    "id": "sernik-na-zimno-z-truskawkami",
+    "title": "Sernik na zimno z truskawkami",
+    "file": "przepisy/sernik-na-zimno-z-truskawkami.html",
+    "date": "2026-12-31",
+    "source": {
+      "label": "",
+      "url": "https://www.kwestiasmaku.com/przepis/sernik-na-zimno"
+    }
+  },
+  {
     "id": "skladniki-na-ciasto",
     "title": "Składniki na ciasto",
     "file": "przepisy/skladniki-na-ciasto.html",
