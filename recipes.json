@@ -1,5 +1,15 @@
 [
   {
+    "id": "skladniki-na-ciasto",
+    "title": "Składniki na ciasto",
+    "file": "przepisy/skladniki-na-ciasto.html",
+    "date": "2026-12-31",
+    "source": {
+      "label": "Zdjęcia przepisu",
+      "url": ""
+    }
+  },
+  {
     "id": "rurki-z-kremem",
     "title": "Rurki z kremem",
     "file": "przepisy/rurki-z-kremem.html",
